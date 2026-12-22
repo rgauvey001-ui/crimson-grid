@@ -7,6 +7,7 @@
 	starting_yang = 7
 	chi_affinity = CHI_ASPECT_YANG
 	po_archetype = "Demon"
+	icon = "daimonion"
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/demon_shintai,
 		/datum/discipline/kuei_jin/yang_prana,
@@ -21,6 +22,7 @@
 	starting_yang = 4
 	chi_affinity = CHI_ASPECT_YIN
 	po_archetype = "Fool"
+	icon = "necromancy"
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/yin_prana,
 		/datum/discipline/kuei_jin/equilibrium,
@@ -35,6 +37,7 @@
 	starting_yang = 5
 	chi_affinity = CHI_ASPECT_MIXED
 	po_archetype = "Monkey"
+	icon = "obfuscate"
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/equilibrium,
 		/datum/discipline/kuei_jin/yin_prana,
@@ -49,6 +52,7 @@
 	starting_yang = 7
 	chi_affinity = CHI_ASPECT_YANG
 	po_archetype = "Rebel"
+	icon = "celerity"
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/yang_prana,
 		/datum/discipline/kuei_jin/demon_shintai,
@@ -63,6 +67,7 @@
 	starting_yang = 6
 	chi_affinity = CHI_ASPECT_MIXED
 	po_archetype = "Legalist"
+	icon = "auspex"
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/equilibrium,
 		/datum/discipline/kuei_jin/yang_prana,

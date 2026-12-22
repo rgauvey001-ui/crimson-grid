@@ -138,9 +138,14 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
     act('set_discipline_level', { discipline: path, level: newLevel });
   };
   const disciplineEntries = Object.entries(disciplines).filter(([path]) => {
-    const isKueiJinArt = path.includes('/datum/discipline/kuei_jin/');
+    const isKueiJinArt =
+      path.includes('/datum/discipline/kuei_jin/') ||
+      path.includes('\\datum\\discipline\\kuei_jin\\');
     if (isKueiJin) {
-      return isKueiJinArt && !path.includes('/chi_mend');
+      return (
+        (isKueiJinArt || clanDisciplines.has(path)) &&
+        !path.includes('chi_mend')
+      );
     }
     return !isKueiJinArt && (clanDisciplines.has(path) || path in disciplineLevels);
   });
@@ -200,7 +205,9 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
           <i>
             {isGhoul
               ? 'Ghouls only have access to a maximum of one dot in each discipline. To unlock more, the Ghoul must be embraced.'
-              : "A Kindred's immortal age determines their dot balance. The higher their age, the more dots they can assign."}
+              : isKueiJin
+                ? 'Kuei-Jin assign Chi art dots from a fixed Hungry Dead budget. Each art can be raised to 3.'
+                : "A Kindred's immortal age determines their dot balance. The higher their age, the more dots they can assign."}
           </i>
         </Box>
         <Box color="label" textAlign="center">

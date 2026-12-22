@@ -9,6 +9,10 @@
 /datum/preference/choiced/subsplat/dharma/create_default_value()
 	return "Resplendent Crane"
 
+/datum/preference/choiced/subsplat/dharma/icon_for(value)
+	var/datum/subsplat/dharma/dharma = get_dharma_datum(value)
+	return uni_icon('modular_darkpack/modules/powers/icons/actions.dmi', dharma?.icon || "auspex")
+
 /datum/preference/choiced/subsplat/dharma/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	var/joining_round = !isdummy(target)
 	target.set_dharma(value, joining_round)

@@ -7,6 +7,7 @@
 	id = DISCIPLINE_YANG_PRANA
 	icon_state = "celerity"
 	power_type = /datum/discipline_power/kuei_jin/yang_prana
+	selectable = TRUE
 
 /datum/discipline_power/kuei_jin/yang_prana
 	chi_aspect = CHI_ASPECT_YANG

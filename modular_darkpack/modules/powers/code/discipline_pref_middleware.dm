@@ -270,6 +270,17 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	if(new_level < 0 || new_level > 5)
 		return FALSE
 
+	var/splat_path = preferences.read_preference(/datum/preference/choiced/splats)
+	var/is_kuei_jin = ispath(splat_path, /datum/splat/kuei_jin)
+	if(is_kuei_jin)
+		var/discipline_path = text2path(discipline)
+		if(!ispath(discipline_path, /datum/discipline/kuei_jin) || discipline_path == /datum/discipline/kuei_jin/chi_mend)
+			return FALSE
+		if(new_level > 3)
+			return FALSE
+	else if(ispath(text2path(discipline), /datum/discipline/kuei_jin))
+		return FALSE
+
 	if(ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/vampire/ghoul) && new_level > 1)
 		var/clan_value = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
 		var/datum/subsplat/vampire_clan/clan_datum = clan_value ? get_vampire_clan(clan_value) : null
@@ -279,7 +290,17 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 					return FALSE
 
 	var/immortal_age = preferences.read_preference(/datum/preference/numeric/immortal_age)
-	var/list/budget_info = get_discipline_point_budget(immortal_age)
+	var/list/budget_info
+	if(is_kuei_jin)
+		budget_info = get_kuei_jin_discipline_budget()
+	else if(ispath(splat_path, /datum/splat/vampire/ghoul))
+		var/discipline_count = 0
+		for(var/disc in preferences.discipline_levels)
+			if(preferences.discipline_levels[disc] > 0)
+				discipline_count++
+		budget_info = get_ghoul_discipline_budget(discipline_count)
+	else
+		budget_info = get_discipline_point_budget(immortal_age)
 	var/point_budget = budget_info["points"]
 	var/old_level = preferences.discipline_levels[discipline] || 0
 	var/current_total = 0
@@ -303,15 +324,24 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	if(!isnewplayer(user) && ("[user.client.prefs.default_slot]" in user.persistent_client.joined_as_slots))
 		to_chat(user, span_warning("You may not adjust discipline dots of characters that have played in the current round."))
 		return FALSE
-	var/clan_value = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
-	if(!clan_value)
-		return FALSE
 	preferences.discipline_levels = list() // restore them to default
-	var/datum/subsplat/vampire_clan/clan_datum = get_vampire_clan(clan_value) // then give them their default clan discs. clear_discipline_levels fires from changing clans
-	if(clan_datum)
-		for(var/disc_type in clan_datum.clan_disciplines)
-			if(ispath(disc_type, /datum/discipline))
-				preferences.discipline_levels["[disc_type]"] = 0
+	var/splat_path = preferences.read_preference(/datum/preference/choiced/splats)
+	if(ispath(splat_path, /datum/splat/kuei_jin))
+		for(var/discipline_type in subtypesof(/datum/discipline/kuei_jin))
+			if(discipline_type == /datum/discipline/kuei_jin/chi_mend)
+				continue
+			preferences.discipline_levels["[discipline_type]"] = 0
+	else
+		var/clan_value = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
+		if(!clan_value)
+			on_disciplines_changed()
+			preferences.save_character()
+			return TRUE
+		var/datum/subsplat/vampire_clan/clan_datum = get_vampire_clan(clan_value) // then give them their default clan discs. clear_discipline_levels fires from changing clans
+		if(clan_datum)
+			for(var/disc_type in clan_datum.clan_disciplines)
+				if(ispath(disc_type, /datum/discipline))
+					preferences.discipline_levels["[disc_type]"] = 0
 	on_disciplines_changed()
 	preferences.save_character()
 	return TRUE

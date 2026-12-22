@@ -7,6 +7,7 @@
 	id = DISCIPLINE_YIN_PRANA
 	icon_state = "obfuscate"
 	power_type = /datum/discipline_power/kuei_jin/yin_prana
+	selectable = TRUE
 
 /datum/discipline_power/kuei_jin/yin_prana
 	chi_aspect = CHI_ASPECT_YIN
