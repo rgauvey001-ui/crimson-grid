@@ -6,6 +6,14 @@
 	if(SStts.tts_enabled && !voice)
 		voice = SStts.random_tts_voice(gender)
 
+	// CRIMSON EDIT ADD START - SINGLE_PLAYER
+	if(single_player_mode())
+		add_verb(src, /mob/living/carbon/human/proc/night_contracts)
+		add_verb(src, /mob/living/carbon/human/proc/night_contract_tracker)
+		add_verb(src, /mob/living/carbon/human/proc/night_clinic_help)
+		to_chat(src, span_notice("Single-player mode is active. Use Night Contracts, talk to the Night Fixer, or follow leads to strongholds."))
+	// CRIMSON EDIT ADD END
+
 	if(!LAZYLEN(afk_thefts))
 		return
 

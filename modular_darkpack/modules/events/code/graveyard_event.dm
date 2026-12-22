@@ -15,6 +15,10 @@
 	if(!locate(/obj/vampgrave) in GLOB.generic_event_spawns)
 		return FALSE
 	// run the event if at least one player has necromancy
+	// CRIMSON EDIT ADD START - SINGLE_PLAYER
+	if(single_player_mode())
+		return TRUE
+	// CRIMSON EDIT ADD END
 	for(var/mob/living/player in GLOB.player_list)
 		if(!player.get_discipline(/datum/discipline/necromancy))
 			continue

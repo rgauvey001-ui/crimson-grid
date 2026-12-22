@@ -1,4 +1,8 @@
 /mob/dead/new_player/proc/get_restricted_splat_name()
+	// CRIMSON EDIT ADD START - SINGLE_PLAYER
+	if(single_player_mode())
+		return null
+	// CRIMSON EDIT ADD END
 	var/client/C = client
 	if(!C?.prefs)
 		return null
@@ -32,6 +36,10 @@
 	return ..()
 
 /datum/preference/choiced/splats/is_valid(value, datum/preferences/preferences)
+	// CRIMSON EDIT ADD START - SINGLE_PLAYER
+	if(single_player_mode())
+		return TRUE
+	// CRIMSON EDIT ADD END
 	if(preferences)
 		var/splat_id = SPLAT_NONE
 		if(ispath(value, /datum/splat))

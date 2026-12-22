@@ -444,6 +444,10 @@
 /mob/dead/new_player/proc/check_job_preferences(warn = TRUE)
 	if(!client)
 		return FALSE //Not sure how this would get run without the mob having a client, but let's just be safe.
+	// CRIMSON EDIT ADD START - SINGLE_PLAYER
+	if(single_player_mode())
+		return TRUE
+	// CRIMSON EDIT ADD END
 	if(client.prefs.read_preference(/datum/preference/choiced/jobless_role) != RETURNTOLOBBY)
 		return TRUE
 	// If they have antags enabled, they're potentially doing this on purpose instead of by accident. Notify admins if so.

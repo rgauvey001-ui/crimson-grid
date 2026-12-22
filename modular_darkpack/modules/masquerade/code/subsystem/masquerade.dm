@@ -101,7 +101,13 @@ SUBSYSTEM_DEF(masquerade)
 		GLOB.supernatural_breakers_list |= player_breacher
 	//Only lower the global masq if the player's breach score is actually reduced by 1
 	if(pre_breach_score > player_breacher.masquerade_score)
+		// CRIMSON EDIT ADD START - SINGLE_PLAYER
+		if(!(single_player_mode() && isnpc(source)))
+			masquerade_level = max(0, masquerade_level - 1)
+		// CRIMSON EDIT ADD END
+		/* // CRIMSON EDIT REMOVAL START - SINGLE_PLAYER
 		masquerade_level = max(0, masquerade_level - 1)
+		*/ // CRIMSON EDIT REMOVAL END
 
 	/*
 	var/datum/splat/werewolf/werewolf_splat = get_werewolf_splat(player_breacher)

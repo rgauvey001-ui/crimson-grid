@@ -126,6 +126,10 @@ SUBSYSTEM_DEF(ticker)
 		set_lobby_music("[global.config.directory]/title_music/sounds/[pick(music)]")
 
 	start_at = CONFIG_GET(number/lobby_countdown) * (1 SECONDS)
+	// CRIMSON EDIT ADD START - SINGLE_PLAYER
+	if(single_player_mode())
+		start_at = CONFIG_GET(number/single_player_lobby_countdown) * (1 SECONDS)
+	// CRIMSON EDIT ADD END
 	// DARKPACK EDIT ADD START - CITY_TIME
 	round_start_time = start_at // May be changed later, but prevents the time from jumping back when the round actually starts
 	gametime_offset = (CONFIG_GET(number/shift_time_start_hour) * (1 HOURS))
@@ -188,6 +192,10 @@ SUBSYSTEM_DEF(ticker)
 				//setup failed
 				current_state = GAME_STATE_STARTUP
 				timeLeft = null
+				// CRIMSON EDIT ADD START - SINGLE_PLAYER
+				if(single_player_mode())
+					timeLeft = 15 SECONDS
+				// CRIMSON EDIT ADD END
 				Master.SetRunLevel(RUNLEVEL_LOBBY)
 				SEND_SIGNAL(src, COMSIG_TICKER_ERROR_SETTING_UP)
 
