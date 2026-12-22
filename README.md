@@ -19,6 +19,10 @@ We are based on the Paradox Interactive World of Darkness(c) gamelines, with adm
 
 [Running a server](.github/guides/RUNNING_A_SERVER.md)
 
+## Single-player mode
+
+For a local or private one-player night, uncomment `SINGLE_PLAYER` in `config/crimson/single_player.txt`. Leave it commented for normal multiplayer. Details: `modular_vcg/modules/single_player/readme.md`.
+
 ## Compilation
 
 **The quick way**. Find `bin/server.cmd` in this folder and double click it to automatically build and host the server on port 1337.

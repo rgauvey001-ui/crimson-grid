@@ -74,6 +74,10 @@
 		if(!torpor_timer_started)
 			to_chat(owner, span_purple(span_italics("You are in Torpor, the sleep of death that vampires go into when injured, starved, or exhausted.")))
 			to_chat(owner, span_danger(span_italics("You will re-awaken once the stake in your heart is removed by an outside source.")))
+			// CRIMSON EDIT ADD START - SINGLE_PLAYER
+			if(single_player_mode())
+				to_chat(owner, span_purple(span_italics("Single-player mercy: if no one comes, the stake will work itself loose after a short wait.")))
+			// CRIMSON EDIT ADD END
 			return
 		if(torpor_timer_finished && (vampire.bloodpool > 0))
 			vampire.untorpor()

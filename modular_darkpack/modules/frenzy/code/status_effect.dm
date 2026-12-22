@@ -58,7 +58,21 @@
 
 	// If left alone for an extended time, frenzies can end on their own
 	if(locate(/mob/living/carbon/human) in oview(DEFAULT_SIGHT_DISTANCE, owner))
+		// CRIMSON EDIT ADD START - SINGLE_PLAYER
+		if(single_player_mode())
+			var/seen_player = FALSE
+			for(var/mob/living/carbon/human/witness in oview(DEFAULT_SIGHT_DISTANCE, owner))
+				if(witness.client)
+					seen_player = TRUE
+					break
+			if(seen_player)
+				seconds_alone = 0
+		else
+			seconds_alone = 0
+		// CRIMSON EDIT ADD END
+		/* // CRIMSON EDIT REMOVAL START - SINGLE_PLAYER
 		seconds_alone = 0
+		*/ // CRIMSON EDIT REMOVAL END
 	// If our target is nearby, keep frenzying (a human or even a fire)
 	else if(frenzy_target_ref?.resolve() in view(DEFAULT_SIGHT_DISTANCE, owner))
 		seconds_alone = 0

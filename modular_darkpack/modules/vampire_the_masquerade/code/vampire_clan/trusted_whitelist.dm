@@ -41,6 +41,10 @@
 // useful in-case a regime member removes a trusted player from the whitelist
 // so they cant continue to play on the trusted character with that clan selected
 /proc/get_restricted_clan(mob/dead/new_player/new_player)
+	// CRIMSON EDIT ADD START - SINGLE_PLAYER
+	if(single_player_mode())
+		return null
+	// CRIMSON EDIT ADD END
 	var/client/C = new_player.client
 	if(!C?.prefs)
 		return null
