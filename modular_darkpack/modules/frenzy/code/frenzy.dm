@@ -164,6 +164,8 @@ GAME_VERB_PROC_DESC(/mob/living/carbon/human, manual_frenzy_roll, "Manual Frenzy
 		trigger_rage_frenzy(AM)
 	else if(get_vampire_splat(src))
 		trigger_kindred_frenzy(AM)
+	else if(get_kuei_jin_splat(src))
+		trigger_po_frenzy(AM)
 
 // Used by the berserker merit. or possibly even for that one vampire thing of riding the frenzy in future?
 GAME_VERB_PROC_DESC(/mob/living/carbon/human, manual_frenzy, "Manual Frenzy", "Enter a frenzy at will", null)

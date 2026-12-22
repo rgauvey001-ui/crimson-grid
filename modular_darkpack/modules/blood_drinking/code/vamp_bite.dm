@@ -11,7 +11,7 @@
 			var/mob/living/bit_living = pulling
 			var/drink_method = BITE_NECK
 			var/skipface = (wear_mask && (wear_mask.flags_cover & MASKCOVERSMOUTH)) || (head && (head.flags_cover & HEADCOVERSMOUTH))
-			if(!get_vampire_splat(src))
+			if(!get_vampire_splat(src) && !get_kuei_jin_splat(src))
 				SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
 				to_chat(src, span_warning("You're not desperate enough to try <i>that</i>."))
 				return

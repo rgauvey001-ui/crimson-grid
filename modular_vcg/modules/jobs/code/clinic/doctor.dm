@@ -3,7 +3,7 @@
 	spawn_positions = 8
 	maximal_generation = 10
 	maximum_immortal_age = 100
-	allowed_splats = list(SPLAT_GHOUL, SPLAT_KINFOLK, SPLAT_NONE, SPLAT_CORAX, SPLAT_KINDRED, SPLAT_GAROU)
+	allowed_splats = list(SPLAT_GHOUL, SPLAT_KINFOLK, SPLAT_NONE, SPLAT_CORAX, SPLAT_KINDRED, SPLAT_GAROU, SPLAT_KUEIJIN)
 	splat_slots = list(
 		SPLAT_KINDRED = 4,
 		SPLAT_GAROU = 4,

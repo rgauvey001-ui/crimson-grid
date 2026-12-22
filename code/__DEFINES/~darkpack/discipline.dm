@@ -105,6 +105,12 @@
 #define DISCIPLINE_BLANK "blank_discipline"
 #define DISCIPLINE_BLOODHEAL "bloodheal"
 #define DISCIPLINE_TORPOR "torpor"
+// Kindred of the East
+#define DISCIPLINE_DEMON_SHINTAI "demon_shintai"
+#define DISCIPLINE_YIN_PRANA "yin_prana"
+#define DISCIPLINE_YANG_PRANA "yang_prana"
+#define DISCIPLINE_EQUILIBRIUM "equilibrium"
+#define DISCIPLINE_CHI_MEND "chi_mend"
 
 
 

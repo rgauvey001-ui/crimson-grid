@@ -18,9 +18,12 @@
  * If the character can learn and use Disciplines, readable wrapper for get_vampire_splat() for Discipline uses
  */
 /proc/get_splat_with_discipline(mob/character)
-	RETURN_TYPE(/datum/splat/vampire)
+	RETURN_TYPE(/datum/splat)
 
-	return get_vampire_splat(character)
+	var/datum/splat/vampire/vampire = get_vampire_splat(character)
+	if(vampire)
+		return vampire
+	return get_kuei_jin_splat(character)
 
 /proc/get_kindred_splat(mob/character)
 	RETURN_TYPE(/datum/splat/vampire/kindred)
@@ -45,7 +48,7 @@
 		return morality_path
 
 
-	if(!get_vampire_splat(living_character))
+	if(!get_vampire_splat(living_character) && !get_kuei_jin_splat(living_character))
 		return
 	var/datum/st_stat/morality_path/morality/morality_stat_datum = living_character.storyteller_stats[STAT_MORALITY]
 	var/datum/morality/morality_path = morality_stat_datum.morality_path

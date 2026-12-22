@@ -19,6 +19,8 @@
 		else
 			. += span_warning("The sun will sear your flesh and bring final death.")
 //CRIMSON GRID EDIT END
+	else if(get_kuei_jin_splat(user))
+		. += span_warning("The sun will sear your Hungry Dead flesh.")
 /datum/status_effect/sunlight_burning
 	id = "sunlight_burning"
 	alert_type = /atom/movable/screen/alert/status_effect/sunlight_burning
@@ -32,10 +34,11 @@
 		return FALSE
 
 	var/datum/splat/vampire/kindred/kindred_owner = get_kindred_splat(owner)
-	if(!kindred_owner)
+	var/datum/splat/kuei_jin/kuei_jin_owner = get_kuei_jin_splat(owner)
+	if(!kindred_owner && !kuei_jin_owner)
 		return FALSE
 	// Humanity 10 vamps are immume to the light. atleast for the amount of time our day lasts.
-	if(CONFIG_GET(flag/humanity_sunlight_resistance) && !owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10) && !corax_owner)	//Helios hates corax abominations and burns them even if they have 10 humanity.
+	if(kindred_owner && CONFIG_GET(flag/humanity_sunlight_resistance) && !owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10) && !corax_owner)	//Helios hates corax abominations and burns them even if they have 10 humanity.
 		return FALSE
 
 	to_chat(owner, span_danger("THE SUN SEARS YOUR FLESH"))
@@ -44,10 +47,16 @@
 /datum/status_effect/sunlight_burning/tick(seconds_per_tick)
 	. = ..()
 	if(SScity_time.daytime_started)
-		if((owner.visible_to_sky() || get_corax_splat(owner)) && get_kindred_splat(owner))
-			owner.apply_damage(1 TTRPG_DAMAGE, BURN)
+		if((owner.visible_to_sky() || get_corax_splat(owner)) && (get_kindred_splat(owner) || get_kuei_jin_splat(owner)))
+			var/burn_amount = 1 TTRPG_DAMAGE
+			var/datum/splat/kuei_jin/kuei_jin_owner = get_kuei_jin_splat(owner)
+			if(kuei_jin_owner?.imbalance_state == CHI_ASPECT_YANG)
+				burn_amount *= 1.5
+			owner.apply_damage(burn_amount, BURN)
 			if(HAS_TRAIT(owner, TRAIT_LIGHT_WEAKNESS))
 				owner.apply_damage(2 TTRPG_DAMAGE, BURN)
+			if(kuei_jin_owner)
+				owner.trigger_po_frenzy(owner, "The sun")
 			return TRUE
 	qdel(src)
 

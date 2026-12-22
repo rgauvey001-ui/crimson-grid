@@ -116,19 +116,19 @@
 		else
 			to_chat(owner, span_notice("Victim is addicted to vampiric vitae, but is independent and free."))
 	*/
-	/* DARKPACK TODO : Kuei-Jin
 	if(iscathayan(target))
-		if(target.mind.dharma?.Po == "Legalist")
-			to_chat(owner, span_notice("[target] hates to be controlled!"))
-		if(target.mind.dharma?.Po == "Rebel")
-			to_chat(owner, span_notice("[target] doesn't like to be touched."))
-		if(target.mind.dharma?.Po == "Monkey")
-			to_chat(owner, span_notice("[target] is too focused on money, toys and other sources of easy pleasure."))
-		if(target.mind.dharma?.Po == "Demon")
-			to_chat(owner, span_notice("[target] is addicted to pain, as well as to inflicting it to others."))
-		if(target.mind.dharma?.Po == "Fool")
-			to_chat(owner, span_notice("[target] doesn't like to be pointed at!"))
-	*/
+		var/datum/splat/kuei_jin/kuei_jin = get_kuei_jin_splat(target)
+		switch(kuei_jin?.dharma?.po_archetype)
+			if("Legalist")
+				to_chat(owner, span_notice("[target] hates to be controlled!"))
+			if("Rebel")
+				to_chat(owner, span_notice("[target] doesn't like to be touched."))
+			if("Monkey")
+				to_chat(owner, span_notice("[target] is too focused on money, toys and other sources of easy pleasure."))
+			if("Demon")
+				to_chat(owner, span_notice("[target] is addicted to pain, as well as to inflicting it to others."))
+			if("Fool")
+				to_chat(owner, span_notice("[target] doesn't like to be pointed at!"))
 
 #undef SUCCESS_REQUIREMENT_SPLAT
 

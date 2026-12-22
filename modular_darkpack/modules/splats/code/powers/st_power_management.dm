@@ -4,6 +4,13 @@
  * completely unrelated datums.
  */
 
+/datum/splat/proc/get_discipline(discipline_type)
+	RETURN_TYPE(/datum/discipline)
+	return null
+
+/datum/splat/proc/get_discipline_dots(discipline_type)
+	return 0
+
 /datum/splat/proc/get_power(power_type)
 	RETURN_TYPE(/datum/action)
 

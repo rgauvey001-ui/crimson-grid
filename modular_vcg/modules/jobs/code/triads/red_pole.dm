@@ -14,7 +14,7 @@
 		/datum/job_department/triad,
 	)
 
-	allowed_splats = list(SPLAT_NONE)
+	allowed_splats = list(SPLAT_NONE, SPLAT_KUEIJIN)
 	description = "You are an enforcer of the Triad, ensure the Mountain Master is pleased."
 	minimum_masquerade = 2
 

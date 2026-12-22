@@ -14,7 +14,7 @@
 		/datum/job_department/triad,
 	)
 
-	allowed_splats = list(SPLAT_NONE)
+	allowed_splats = list(SPLAT_NONE, SPLAT_KUEIJIN)
 	description = "You are the deputy head of the Triad, a secretive criminal organization. You are responsible for assisting the Mountain Master and ensuring operations go smoothly."
 	minimum_masquerade = 3
 

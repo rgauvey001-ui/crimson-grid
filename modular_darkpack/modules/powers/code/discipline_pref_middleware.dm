@@ -23,7 +23,7 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	if(!client?.prefs)
 		return TRUE
 	var/splat = client.prefs.read_preference(/datum/preference/choiced/splats)
-	if(!ispath(splat, /datum/splat/vampire))
+	if(!ispath(splat, /datum/splat/vampire) && !ispath(splat, /datum/splat/kuei_jin))
 		return TRUE
 
 	// check for at least one discipline, store how many discipline points spent, count how many disciplines they have
@@ -43,6 +43,8 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 		discipline_points_budget = get_discipline_point_budget(immortal_age)["points"]
 	else if(ispath(splat, /datum/splat/vampire/ghoul))
 		discipline_points_budget = get_ghoul_discipline_budget(discipline_count)["points"]
+	else if(ispath(splat, /datum/splat/kuei_jin))
+		discipline_points_budget = get_kuei_jin_discipline_budget()["points"]
 
 	// we are assuming that diablerists gain discipline points or disciplines, and ghouls may potentially have these set higher than they can normally achieve.
 	if(discipline_points_spent > discipline_points_budget && !client.prefs.read_preference(/datum/preference/toggle/diablerist) && !ispath(splat, /datum/splat/vampire/ghoul))
@@ -143,9 +145,18 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 		points_spent += level
 
 	var/is_ghoul = ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/vampire/ghoul)
+	var/is_kuei_jin = ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/kuei_jin)
 	data["clan_disciplines"] = list()
 	data["clan_name"] = null
 	var/clan_value = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
+	if(is_kuei_jin)
+		var/dharma_value = preferences.read_preference(/datum/preference/choiced/subsplat/dharma)
+		var/datum/subsplat/dharma/dharma_datum = get_dharma_datum(dharma_value)
+		data["clan_name"] = dharma_datum?.name
+		for(var/discipline_type in subtypesof(/datum/discipline/kuei_jin))
+			if(discipline_type == /datum/discipline/kuei_jin/chi_mend)
+				continue
+			data["clan_disciplines"] += "[discipline_type]"
 
 	var/discipline_count = 0
 	var/list/counted_discs = list()
@@ -162,7 +173,13 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 					discipline_count++
 
 	var/immortal_age = preferences.read_preference(/datum/preference/numeric/immortal_age)
-	var/list/budget_info = is_ghoul ? get_ghoul_discipline_budget(discipline_count) : get_discipline_point_budget(immortal_age)
+	var/list/budget_info
+	if(is_kuei_jin)
+		budget_info = get_kuei_jin_discipline_budget()
+	else if(is_ghoul)
+		budget_info = get_ghoul_discipline_budget(discipline_count)
+	else
+		budget_info = get_discipline_point_budget(immortal_age)
 	data["discipline_points_available"] = budget_info["points"]
 	data["discipline_points_spent"] = points_spent
 	data["discipline_tier"] = budget_info["tier"]
@@ -193,6 +210,13 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	return list("points" = DISCIPLINE_BUDGET_ELDER,
 			"tier" = "Elder",
 			"details" = "As an Elder of your clan, you are a walking history book. You have learned to keep quiet about your true age and origins, and have likely made a coterie of enemies, some alive some dead. Walking through time as the winding centipede, crawling into centuries unfamiliar as you learn and adapt to each new shifting culture. You may have emerged from torpor after a battle you may or may not remember years prior, thrust into a world you don't recognize. You likely possess a reputation for good or for bad, for something you may or may not have done hundreds of years ago. Some may take solace in your company as a familiar face, some may want to turn you to ash for a petty grievance from lifetimes prior. If your true age is discovered, the Camarilla will likely try to employ you as an enforcer due to your strength... or an aspiring lick might come along to diablerize you and take your power for themselves. To have survived this long, you're cautious, old, and cunning. Your routines are important, and you stay out of the petty squables of younger Kindred if you can help it.")
+
+/proc/get_kuei_jin_discipline_budget()
+	return list(
+		"points" = 8,
+		"tier" = "Kuei-Jin",
+		"details" = "As a Kuei-Jin, you cultivate Chi arts rather than Kindred Disciplines. Assign dots among Demon Shintai, Yin Prana, Yang Prana, and Chi'iu Muh. Your Dharma grants a starting affinity, but the Hungry Dead may still learn any of the four arts.",
+	)
 
 /proc/get_ghoul_discipline_budget(discipline_count = 0)
 	return list(
@@ -310,11 +334,12 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	if(isdummy(character))
 		return
 
-	var/datum/splat/vampire/vampire_splat = get_splat_with_discipline(character)
+	var/datum/splat/discipline_splat = get_splat_with_discipline(character)
 
-	if(!vampire_splat)
+	if(!discipline_splat)
 		return
 
+	var/is_kuei_jin = !!get_kuei_jin_splat(character)
 	var/has_any = FALSE // does this hoe even HAVE ANY
 	for(var/disc_path in discipline_levels)
 		if(discipline_levels[disc_path])
@@ -322,20 +347,34 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 			break
 
 	if(!has_any)
-		var/datum/subsplat/vampire_clan/clan = character.get_clan()
-		if(clan)
-			for(var/disc_type in clan.clan_disciplines)
+		if(is_kuei_jin)
+			var/datum/subsplat/dharma/dharma = character.get_dharma()
+			for(var/disc_type in dharma?.dharma_disciplines)
 				if(!ispath(disc_type, /datum/discipline))
 					continue
 				discipline_levels["[disc_type]"] = 1
 				var/result = character.change_st_power_level(disc_type, 1)
 				if(!result)
 					character.give_st_power(disc_type, 1)
+		else
+			var/datum/subsplat/vampire_clan/clan = character.get_clan()
+			if(clan)
+				for(var/disc_type in clan.clan_disciplines)
+					if(!ispath(disc_type, /datum/discipline))
+						continue
+					discipline_levels["[disc_type]"] = 1
+					var/result = character.change_st_power_level(disc_type, 1)
+					if(!result)
+						character.give_st_power(disc_type, 1)
 		save_character()
 	else
 		for(var/disc_path in discipline_levels)
 			var/discipline = text2path(disc_path)
 			if(!discipline)
+				continue
+			if(is_kuei_jin && !ispath(discipline, /datum/discipline/kuei_jin))
+				continue
+			if(!is_kuei_jin && ispath(discipline, /datum/discipline/kuei_jin))
 				continue
 			var/level = discipline_levels[disc_path]
 			if(!level)
@@ -350,12 +389,12 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	if(QDELETED(character))
 		return
 
-	var/datum/splat/vampire/vampire_splat = get_splat_with_discipline(character)
-	if(!vampire_splat)
+	var/datum/splat/discipline_splat = get_splat_with_discipline(character)
+	if(!discipline_splat)
 		return
 
 	var/changed = FALSE
-	for(var/datum/action/discipline/disc_action as anything in vampire_splat.powers)
+	for(var/datum/action/discipline/disc_action as anything in discipline_splat.powers)
 		var/datum/discipline/disc = disc_action.discipline
 		if(!disc?.selectable)
 			continue
