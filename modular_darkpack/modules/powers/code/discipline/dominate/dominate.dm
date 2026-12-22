@@ -514,8 +514,8 @@
 
 /datum/discipline_power/dominate/possession/pre_activation_checks(mob/living/carbon/human/target)
 
-	if(get_kindred_splat(target) || get_garou_splat(target)) // DARKPACK TODO: reimplement Kuei-Jin
-		to_chat(owner, span_warning("You cannot possess [get_kindred_splat(target) ? "another kindred" : "this creature - the beast within resists"]!"))
+	if(get_kindred_splat(target) || get_garou_splat(target) || iscathayan(target))
+		to_chat(owner, span_warning("You cannot possess [get_kindred_splat(target) ? "another kindred" : iscathayan(target) ? "a Kuei-Jin - the P'o resists" : "this creature - the beast within resists"]!"))
 		return FALSE
 
 	if(target.possessed)

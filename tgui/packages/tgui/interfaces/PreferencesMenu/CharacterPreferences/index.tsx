@@ -169,7 +169,7 @@ export function CharacterPreferenceWindow(props) {
               Stats
             </PageButton>
           </Stack.Item>
-          {['splat_kindred', 'splat_ghoul'].includes(
+          {['splat_kindred', 'splat_ghoul', 'splat_kuei_jin'].includes(
             data.character_preferences.misc.splats,
           ) && (
             <Stack.Item grow>

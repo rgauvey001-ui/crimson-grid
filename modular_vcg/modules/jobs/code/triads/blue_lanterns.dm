@@ -14,7 +14,7 @@
 		/datum/job_department/triad,
 	)
 
-	allowed_splats = list(SPLAT_NONE)
+	allowed_splats = list(SPLAT_NONE, SPLAT_KUEIJIN)
 	description = "You are a loyal follower of the Triad, assisting in their operations and maintaining order."
 	minimum_masquerade = 0
 

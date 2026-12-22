@@ -3,6 +3,7 @@
 
 #define SPLAT_KINDRED "splat_kindred"
 #define SPLAT_GHOUL "splat_ghoul"
+#define SPLAT_KUEIJIN "splat_kuei_jin"
 
 #define SPLAT_KINFOLK "splat_kinfolk"
 /// Parent type for shifters. Not player facing. Shouldnt be needed but put here for clarity.
@@ -24,6 +25,7 @@
 
 #define SPLAT_PRIO_SHIFTER 40 + SPLAT_PRIO_SPLAT
 #define SPLAT_PRIO_KINDRED 60 + SPLAT_PRIO_SPLAT
+#define SPLAT_PRIO_KUEIJIN 50 + SPLAT_PRIO_SPLAT
 
 #define VV_HK_ADD_SPLAT "add_splat"
 #define VV_HK_REMOVE_SPLAT "remove_splat"

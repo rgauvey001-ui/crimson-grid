@@ -18,6 +18,9 @@
 			to_chat(src, span_notice("Your hunger is satisfied as the Beast inside retreats."))
 
 	bloodpool = clamp(bloodpool+amount, 0, maxbloodpool)
+	var/datum/splat/kuei_jin/kuei_jin_splat = get_kuei_jin_splat(src)
+	if(kuei_jin_splat)
+		kuei_jin_splat.sync_chi_from_bloodpool()
 	if(updating_health)
 		update_blood_hud()
 

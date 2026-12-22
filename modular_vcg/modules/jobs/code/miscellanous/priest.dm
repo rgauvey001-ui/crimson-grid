@@ -1,2 +1,2 @@
 /datum/job/vampire/priest
-	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL, SPLAT_KINDRED, SPLAT_KINFOLK)
+	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL, SPLAT_KINDRED, SPLAT_KINFOLK, SPLAT_KUEIJIN)

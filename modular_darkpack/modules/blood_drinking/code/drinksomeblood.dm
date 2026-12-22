@@ -85,6 +85,8 @@
 
 	if(drink_mod)
 		adjust_blood_pool(drink_mod*max(1, drunk_from.bloodquality-1))
+		if(get_kuei_jin_splat(src))
+			to_chat(src, span_warning("You drink stolen Chi from your victim."))
 		adjust_brute_loss(-10, TRUE)
 		adjust_fire_loss(-10, TRUE)
 		update_damage_overlays()

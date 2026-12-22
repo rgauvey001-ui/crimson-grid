@@ -9,3 +9,6 @@
 #define HUD_MOB_WAR_TRANS "mob_war_trans"
 #define HUD_MOB_FERAL_TRANS "mob_feral_trans"
 
+#define HUD_MOB_YIN_CHI "mob_yin_chi"
+#define HUD_MOB_YANG_CHI "mob_yang_chi"
+

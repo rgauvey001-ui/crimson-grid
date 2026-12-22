@@ -127,6 +127,8 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
   const clanDisciplines = new Set(data.clan_disciplines || []);
   const clanName = data.clan_name ?? null;
   const isGhoul = data.character_preferences.misc.splats === 'splat_ghoul';
+  const isKueiJin =
+    data.character_preferences.misc.splats === 'splat_kuei_jin';
   const pointsSpent = data.discipline_points_spent ?? 0;
   const tier = data.discipline_tier ?? 'Fledgling';
   const tierDetails = data.discipline_tier_details ?? '';
@@ -135,9 +137,13 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
     const newLevel = position <= currentLevel ? (position === 1 ? 0 : position) : position;
     act('set_discipline_level', { discipline: path, level: newLevel });
   };
-  const disciplineEntries = Object.entries(disciplines).filter(
-    ([path]) => clanDisciplines.has(path) || path in disciplineLevels,
-  );
+  const disciplineEntries = Object.entries(disciplines).filter(([path]) => {
+    const isKueiJinArt = path.includes('/datum/discipline/kuei_jin/');
+    if (isKueiJin) {
+      return isKueiJinArt && !path.includes('/chi_mend');
+    }
+    return !isKueiJinArt && (clanDisciplines.has(path) || path in disciplineLevels);
+  });
   const pointsAvailable = isGhoul
     ? Math.max(3, disciplineEntries.length)
     : data.discipline_points_available ?? 12;

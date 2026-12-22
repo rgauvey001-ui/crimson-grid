@@ -31,10 +31,10 @@
 /mob/living/proc/get_active_disciplines()
 	RETURN_TYPE(/datum/discipline)
 
-	var/datum/splat/vampire/vampire = get_splat_with_discipline(src)
+	var/datum/splat/discipline_splat = get_splat_with_discipline(src)
 	var/list/current_disciplines = list()
-	for (var/datum/action/discipline/individual_discipline in vampire.powers) // Remove Bloodheal
-		if (istype(individual_discipline.discipline, /datum/discipline/bloodheal))
+	for (var/datum/action/discipline/individual_discipline in discipline_splat.powers) // Remove Bloodheal
+		if (istype(individual_discipline.discipline, /datum/discipline/bloodheal) || istype(individual_discipline.discipline, /datum/discipline/kuei_jin/chi_mend))
 			continue
 		current_disciplines += individual_discipline.discipline
 	return current_disciplines
@@ -49,7 +49,7 @@
 		current_disciplines += individual_discipline.discipline
 	return current_disciplines
 
-/datum/splat/vampire/proc/get_discipline(discipline_type)
+/datum/splat/vampire/get_discipline(discipline_type)
 	RETURN_TYPE(/datum/discipline)
 
 	return get_power(discipline_type)?.discipline
@@ -57,18 +57,18 @@
 /mob/living/proc/get_discipline(discipline_type)
 	RETURN_TYPE(/datum/discipline)
 
-	var/datum/splat/vampire/vampire = get_splat_with_discipline(src)
-	return vampire?.get_discipline(discipline_type)
+	var/datum/splat/discipline_splat = get_splat_with_discipline(src)
+	return discipline_splat?.get_discipline(discipline_type)
 
-/datum/splat/vampire/proc/get_discipline_dots(discipline_type)
+/datum/splat/vampire/get_discipline_dots(discipline_type)
 	var/datum/discipline/discipline = get_discipline(discipline_type)
 	if(!discipline)
 		return 0
 	return discipline.level
 
 /mob/living/proc/get_discipline_dots(discipline_type)
-	var/datum/splat/vampire/vampire = get_splat_with_discipline(src)
-	var/dots = vampire?.get_discipline_dots(discipline_type)
+	var/datum/splat/discipline_splat = get_splat_with_discipline(src)
+	var/dots = discipline_splat?.get_discipline_dots(discipline_type)
 	if(isnull(dots))
 		return 0
 	return dots
