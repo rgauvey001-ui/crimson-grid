@@ -28,6 +28,7 @@ SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 - Named street contacts with rumors, leads, trade, bribery, intimidation, and feeding hooks
 - Repeatable Night Contracts
 - Enemy strongholds with leaders, guards, and loot caches
+- Persistent solo campaign: XP, cash, gear, reputation, havens, ghouls, and herd (see `modular_vcg/modules/solo_campaign/readme.md`)
 
 ### How to play solo
 
@@ -35,6 +36,7 @@ SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 2. Host locally and ready up. Citizen is always a safe overflow job.
 3. Use **Night Contracts**, talk to Marisol "Moth" Varga, or use a contract board.
 4. Buy leads from informants, raid marked strongholds, and turn work in for cash, gear, blood, and reputation.
+5. Open **Campaign Ledger** to keep progress between nights, claim a haven, bind ghouls, and keep a herd.
 
 ### TG / core file changes
 
