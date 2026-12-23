@@ -6,6 +6,9 @@ SUBSYSTEM_DEF(solo_campaign)
 
 	var/initialized_campaign = FALSE
 	var/list/records = list()
+	/// ckey -> currently loaded character slot
+	var/list/active_slots = list()
+	var/datum/story_flag_backend/solo_campaign/story_backend
 	var/list/havens = list()
 	var/list/live_ghouls = list()
 	var/list/live_herd = list()
@@ -17,6 +20,7 @@ SUBSYSTEM_DEF(solo_campaign)
 	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(on_round_start))
 	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_ENDED, PROC_REF(on_round_end))
 	RegisterSignal(SSdcs, COMSIG_GLOB_CREWMEMBER_JOINED, PROC_REF(on_crew_joined))
+	bind_story_backend()
 	return SS_INIT_SUCCESS
 
 /datum/controller/subsystem/solo_campaign/fire(resumed)

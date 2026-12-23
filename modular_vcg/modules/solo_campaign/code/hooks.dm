@@ -17,17 +17,7 @@
 	var/datum/solo_campaign_record/record = solo_campaign_get(hunter)
 	if(!record)
 		return
-	record.adjust_cash(paid_cash)
-	record.adjust_reputation(SOLO_CAMPAIGN_FACTION_FIXER, reward_reputation)
-	record.adjust_reputation(SOLO_CAMPAIGN_FACTION_STREET, 1)
-	record.add_xp(12 + reward_reputation * 6, title)
-	if(!(title in record.completed_contracts))
-		record.completed_contracts += title
-	record.set_flag("last_contract", title)
-	record.set_flag("contracts_completed_count", length(record.completed_contracts))
-	SEND_SIGNAL(record, COMSIG_SOLO_CAMPAIGN_CONTRACT_COMPLETED, title, paid_cash, reward_reputation)
-	SEND_SIGNAL(SSdcs, COMSIG_SOLO_CAMPAIGN_CONTRACT_COMPLETED, hunter, title, paid_cash, reward_reputation)
-	SSsolo_campaign.save_record(record, TRUE)
+	SSsolo_campaign.persist_contract_completion(hunter, src, paid_cash)
 
 /datum/controller/subsystem/singleplayer/get_reputation(mob/living/carbon/human/user)
 	if(solo_campaign_enabled())

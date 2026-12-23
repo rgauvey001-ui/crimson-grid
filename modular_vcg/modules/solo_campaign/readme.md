@@ -8,6 +8,8 @@ Persistent single-player campaign layer for Crimson Grid. Progress is stored per
 
 Saves live under `data/solo_campaign/` as versioned JSON with a backup file and migration hook. Players can wipe a campaign from the ledger.
 
+Save version 2 also stores City Night turf, heat, reputation, and NPC memory from `SScitynight.export_campaign_state()`, Fog Ledger story flags through `GLOB.story_flag_store.bind_backend()`, and Mage Quintessence/Paradox. Version 1 saves still load; missing city, story, and Mage fields start empty.
+
 ### How to play
 
 1. Uncomment `SINGLE_PLAYER` in `config/crimson/single_player.txt`.

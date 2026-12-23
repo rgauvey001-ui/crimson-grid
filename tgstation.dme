@@ -8842,6 +8842,7 @@
 #include "modular_vcg\modules\solo_campaign\code\progression.dm"
 #include "modular_vcg\modules\solo_campaign\code\raids.dm"
 #include "modular_vcg\modules\solo_campaign\code\save.dm"
+#include "modular_vcg\modules\solo_campaign\code\persistence.dm"
 #include "modular_vcg\modules\solo_campaign\code\ui.dm"
 #include "modular_vcg\modules\solo_campaign\code\verbs.dm"
 #include "modular_vcg\modules\thaumaturgical_sense\code\magic_sense.dm"

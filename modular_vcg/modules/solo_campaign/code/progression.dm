@@ -54,6 +54,7 @@
 	snapshot_havens(record)
 	snapshot_ghouls(record)
 	snapshot_herd(record)
+	snapshot_integrated_state(record)
 	record.mark_dirty()
 
 /datum/controller/subsystem/solo_campaign/proc/try_buy_perk(mob/living/carbon/human/user, perk_id)

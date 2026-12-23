@@ -18,9 +18,16 @@
 	var/list/havens = list()
 	var/list/ghouls = list()
 	var/list/herd = list()
+	/// City Night export from SScitynight.export_campaign_state().
+	var/list/city_state = list()
+	/// Fog Ledger story flags for this ckey and slot.
+	var/list/story_flags = list()
+	/// Optional Mage runtime: quintessence and paradox. Arete stays on character prefs.
+	var/list/mage_state = list()
 	var/last_saved = 0
 	var/dirty = FALSE
 	var/loaded = FALSE
+	var/city_state_applied = FALSE
 	var/datum/weakref/owner_ref
 
 /datum/solo_campaign_record/New(owner_ckey, owner_slot)
@@ -42,6 +49,9 @@
 	havens = list()
 	ghouls = list()
 	herd = list()
+	city_state = list()
+	story_flags = list()
+	mage_state = list()
 
 /datum/solo_campaign_record/proc/owner()
 	return owner_ref?.resolve()
@@ -150,6 +160,9 @@
 		"havens" = havens.Copy(),
 		"ghouls" = ghouls.Copy(),
 		"herd" = herd.Copy(),
+		"city_state" = city_state.Copy(),
+		"story_flags" = story_flags.Copy(),
+		"mage_state" = mage_state.Copy(),
 		"last_saved" = world.realtime,
 	)
 
@@ -181,6 +194,12 @@
 		ghouls = data["ghouls"].Copy()
 	if(islist(data["herd"]))
 		herd = data["herd"].Copy()
+	if(islist(data["city_state"]))
+		city_state = data["city_state"].Copy()
+	if(islist(data["story_flags"]))
+		story_flags = data["story_flags"].Copy()
+	if(islist(data["mage_state"]))
+		mage_state = data["mage_state"].Copy()
 	last_saved = data["last_saved"] || 0
 	loaded = TRUE
 	dirty = FALSE

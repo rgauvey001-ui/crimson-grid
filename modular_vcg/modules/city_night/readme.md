@@ -24,7 +24,7 @@ Night Contracts now include turf, tribute, skirmish, heat, and intimidation jobs
 
 ### Persistence hooks
 
-This module does not save to disk. A later campaign layer can call:
+This module does not save to disk on its own. The solo campaign layer persists turf, heat, reputation, and memory per ckey and character slot through:
 
 - `SScitynight.get_faction_reputation` / `set_faction_reputation` / `adjust_faction_reputation`
 - `SScitynight.get_heat` / `set_heat`

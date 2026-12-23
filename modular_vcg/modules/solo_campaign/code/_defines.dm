@@ -1,4 +1,4 @@
-#define SOLO_CAMPAIGN_SAVE_VERSION 1
+#define SOLO_CAMPAIGN_SAVE_VERSION 2
 #define SOLO_CAMPAIGN_SAVE_DIR "data/solo_campaign"
 
 #define SOLO_CAMPAIGN_FACTION_FIXER "night_fixer"

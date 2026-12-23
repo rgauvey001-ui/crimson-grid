@@ -48,7 +48,13 @@
 	if(status != SINGLE_PLAYER_CONTRACT_READY)
 		to_chat(hunter, span_warning("That contract is not ready to turn in. [progress_text]"))
 		return FALSE
-	single_player_pay(hunter, reward_cash, title)
+	var/bonus = 1
+	if(solo_campaign_enabled())
+		var/datum/solo_campaign_record/record = solo_campaign_get(hunter)
+		if(record)
+			bonus = record.contract_pay_bonus()
+	var/paid_cash = round(reward_cash * bonus)
+	single_player_pay(hunter, paid_cash, title)
 	for(var/item_path in reward_items)
 		single_player_give_item(hunter, new item_path(hunter))
 	SSsingleplayer.adjust_reputation(hunter, reward_reputation)
@@ -56,8 +62,11 @@
 		SScitynight.adjust_faction_reputation(hunter, faction_id, 6)
 	status = SINGLE_PLAYER_CONTRACT_DONE
 	progress_text = "Completed."
-	to_chat(hunter, span_greenannounce("Contract complete: [title]. Paid $[reward_cash]."))
+	to_chat(hunter, span_greenannounce("Contract complete: [title]. Paid $[paid_cash]."))
 	SSsingleplayer.replace_finished_contract(src)
+	SScitynight.on_night_contract_complete(hunter, src)
+	if(solo_campaign_enabled())
+		SSsolo_campaign.persist_contract_completion(hunter, src, paid_cash)
 	return TRUE
 
 /datum/controller/subsystem/citynight/proc/make_city_contract()

@@ -68,6 +68,7 @@ SUBSYSTEM_DEF(citynight)
 	addtimer(CALLBACK(src, PROC_REF(late_bind_solo)), 8 SECONDS)
 	next_event = world.time + 70 SECONDS
 	next_skirmish = world.time + 95 SECONDS
+	SSsolo_campaign?.restore_loaded_city_state()
 	for(var/mob/living/player as anything in GLOB.player_list)
 		to_chat(player, span_boldnotice("The city is carved into hunting grounds. Use City Status to read turf, heat, and who hates you."))
 		to_chat(player, span_notice("Clear strongholds, lean on patrols, run Night Contracts, and collect tribute from blocks you can hold."))

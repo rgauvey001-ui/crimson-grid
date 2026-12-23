@@ -32,7 +32,16 @@
 		log_game("Solo campaign save version [version] is newer than supported [SOLO_CAMPAIGN_SAVE_VERSION]. Loading anyway.")
 	if(version < 1)
 		data["version"] = 1
-	// Future migrations land here, bumping data["version"] after each step.
+		version = 1
+	if(version < 2)
+		if(!islist(data["city_state"]))
+			data["city_state"] = list()
+		if(!islist(data["story_flags"]))
+			data["story_flags"] = list()
+		if(!islist(data["mage_state"]))
+			data["mage_state"] = list()
+		data["version"] = 2
+		version = 2
 	data["version"] = SOLO_CAMPAIGN_SAVE_VERSION
 	return data
 
@@ -69,6 +78,7 @@
 	var/datum/solo_campaign_record/record = records[cache_key]
 	if(record?.loaded)
 		record.bind_owner(user)
+		apply_mage_state(user, record)
 		return record
 
 	record = new(user.ckey, slot)
@@ -87,6 +97,7 @@
 		record.cash = 80
 		record.set_flag("campaign_started", TRUE)
 	records[cache_key] = record
+	apply_loaded_world_state(record)
 	SEND_SIGNAL(record, COMSIG_SOLO_CAMPAIGN_LOADED, record, user)
 	SEND_SIGNAL(SSdcs, COMSIG_SOLO_CAMPAIGN_LOADED, record, user)
 	return record
@@ -119,6 +130,9 @@
 	if(record)
 		records -= cache_key
 		qdel(record)
+	active_slots -= owner_ckey
+	if(GLOB.story_flag_store)
+		GLOB.story_flag_store.import_flags(owner_ckey, list(), FALSE)
 	var/path = solo_campaign_save_path(owner_ckey, slot)
 	if(path && fexists(path))
 		fdel(path)
