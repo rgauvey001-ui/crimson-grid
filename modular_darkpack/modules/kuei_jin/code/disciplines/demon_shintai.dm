@@ -7,6 +7,7 @@
 	id = DISCIPLINE_DEMON_SHINTAI
 	icon_state = "protean"
 	power_type = /datum/discipline_power/kuei_jin/demon_shintai
+	selectable = TRUE
 
 /datum/discipline_power/kuei_jin/demon_shintai
 	chi_aspect = CHI_ASPECT_YANG

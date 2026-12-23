@@ -19,3 +19,19 @@
 #define DEMON_SHINTAI_TRAIT "demon_shintai_trait"
 #define YIN_PRANA_TRAIT "yin_prana_trait"
 #define YANG_PRANA_TRAIT "yang_prana_trait"
+#define BONE_SHINTAI_TRAIT "bone_shintai_trait"
+#define FLESH_SHINTAI_TRAIT "flesh_shintai_trait"
+#define JADE_SHINTAI_TRAIT "jade_shintai_trait"
+#define GHOST_FLAME_TRAIT "ghost_flame_trait"
+#define BLACK_WIND_TRAIT "black_wind_trait"
+#define TAPESTRY_TRAIT "tapestry_trait"
+
+#define KUEI_JIN_COURT_BLOOD "blood"
+#define KUEI_JIN_COURT_FLESH "flesh"
+#define KUEI_JIN_COURT_FLAME "flame"
+#define KUEI_JIN_COURT_BONE "bone"
+#define KUEI_JIN_COURT_JADE "jade"
+#define KUEI_JIN_COURT_UNALIGNED "unaligned"
+
+#define DHARMA_RANK_MAX 5
+#define DHARMA_STANDING_MAX 100

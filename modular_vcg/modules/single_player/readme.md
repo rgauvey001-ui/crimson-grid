@@ -35,6 +35,7 @@ SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 2. Host locally and ready up. Citizen is always a safe overflow job.
 3. Use **Night Contracts**, talk to Marisol "Moth" Varga, or use a contract board.
 4. Buy leads from informants, raid marked strongholds, and turn work in for cash, gear, blood, and reputation.
+5. Open **Fog Ledger** for the single-player story campaign. See `modular_vcg/modules/night_campaign/readme.md`.
 
 ### TG / core file changes
 

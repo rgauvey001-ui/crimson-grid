@@ -11,6 +11,8 @@
 	var/chi_affinity = CHI_ASPECT_MIXED
 	/// Short P'o archetype used by Sense the Sin and similar powers
 	var/po_archetype = "Demon"
+	/// Icon state used in the Dharma preference picker
+	var/icon = "auspex"
 
 /datum/subsplat/dharma/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()
@@ -24,6 +26,8 @@
 /datum/subsplat/dharma/show_lore(mob/user)
 	. = ..()
 	to_chat(user, span_notice("<br>CHI AFFINITY: [chi_affinity]"))
+	to_chat(user, span_notice("VIRTUES: [virtue_text()]"))
+	to_chat(user, span_notice("SINS: [sin_text()]"))
 	if(length(dharma_disciplines))
 		var/list/discipline_names = list()
 		for(var/discipline_type in dharma_disciplines)

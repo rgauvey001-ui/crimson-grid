@@ -28,6 +28,7 @@
 		return
 	for(var/mob/living/player as anything in GLOB.player_list)
 		to_chat(player, span_greenannounce("[name] has been cleared. The cache at [single_player_direction_hint(player, cache)] is open."))
+	SSnightcampaign?.on_stronghold_cleared(src)
 
 /obj/structure/closet/crate/single_player_cache
 	name = "stronghold cache"

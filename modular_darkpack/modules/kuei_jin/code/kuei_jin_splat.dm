@@ -51,6 +51,22 @@
 	var/po_rating = 4
 	/// Current Yin or Yang imbalance, or null if balanced
 	var/imbalance_state
+	/// Court affiliation id
+	var/court_id
+	/// Display name of the sworn court
+	var/court_name
+	/// Small wu / group identity
+	var/wu_name
+	/// Standing with the sworn court
+	var/court_standing = 0
+	/// Dharma enlightenment rank, 1-5 for this chronicle
+	var/dharma_rank = 1
+	/// Accumulated Dharma standing used for rank advancement
+	var/dharma_standing = 0
+	/// Recorded Dharma lapses
+	var/list/dharma_sins = list()
+	/// TRUE after the first court/wu prompt
+	var/court_prompted = FALSE
 
 	COOLDOWN_DECLARE(torpor_timer)
 	COOLDOWN_DECLARE(po_check_cooldown)
@@ -68,6 +84,7 @@
 	RegisterSignal(owner, COMSIG_PATH_HIT, PROC_REF(adjust_dharma))
 	RegisterSignal(owner, COMSIG_LIVING_DEATH, PROC_REF(on_kuei_jin_death))
 	RegisterSignal(owner, COMSIG_CARBON_LOSE_ORGAN, PROC_REF(handle_lose_organ))
+	RegisterSignal(owner, COMSIG_MOB_LOGIN, PROC_REF(on_kuei_jin_login))
 
 	owner.set_blood_type(/datum/blood_type/kindred)
 	owner.dna.species.bodytemp_normal = T0C + 10
@@ -82,6 +99,11 @@
 		apply_dharma_affinity()
 
 	sync_bloodpool()
+	if(!isdummy(owner))
+		grant_kuei_jin_verbs()
+		if(!court_prompted)
+			court_prompted = TRUE
+			INVOKE_ASYNC(src, PROC_REF(prompt_court_and_wu))
 
 /datum/splat/kuei_jin/proc/set_default_dharma()
 	owner.set_dharma("Resplendent Crane", !isdummy(owner))
@@ -97,7 +119,9 @@
 		COMSIG_PATH_HIT,
 		COMSIG_LIVING_DEATH,
 		COMSIG_CARBON_LOSE_ORGAN,
+		COMSIG_MOB_LOGIN,
 	))
+	remove_kuei_jin_verbs()
 
 	clear_imbalance_effects()
 	owner.set_blood_type()
@@ -280,8 +304,10 @@
 	kuei_jin.st_set_stat(STAT_MORALITY, kuei_jin.st_get_stat(STAT_MORALITY) + score_change)
 	if(score_change > 0)
 		calm_po(1)
+		adjust_dharma_standing(4, "The Dharma itself approved.")
 		to_chat(kuei_jin, span_boldnicegreen("DHARMA INCREASED!"))
 	else
+		adjust_dharma_standing(-6, "The Dharma recoiled.")
 		to_chat(kuei_jin, span_userdanger(span_bold("DHARMA DECREASED!")))
 		if(kuei_jin.st_get_stat(STAT_MORALITY) <= 2)
 			kuei_jin.trigger_po_frenzy(kuei_jin, "A broken Dharma")

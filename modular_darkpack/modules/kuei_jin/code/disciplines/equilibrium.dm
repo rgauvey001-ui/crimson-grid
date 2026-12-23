@@ -7,6 +7,7 @@
 	id = DISCIPLINE_EQUILIBRIUM
 	icon_state = "auspex"
 	power_type = /datum/discipline_power/kuei_jin/equilibrium
+	selectable = TRUE
 
 /datum/discipline_power/kuei_jin/equilibrium
 	chi_aspect = CHI_ASPECT_MIXED
