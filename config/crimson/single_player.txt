@@ -15,5 +15,6 @@
 ## - Extra street NPCs, roaming threats, and a Night Fixer contract loop
 ## - Named contacts with rumors, leads, trade, bribery, intimidation, and feeding hooks
 ## - Enemy strongholds to raid, with quest pointers and loot caches
+## - City Status: faction turf, reputation, tribute, heat, NPC memory, and night events
 ##
 ## Multiplayer is unchanged while SINGLE_PLAYER stays commented out.
