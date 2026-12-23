@@ -1,0 +1,24 @@
+## Optional language-model conversations for named NPCs.
+## Leave NPC_AI_ENABLED commented out to keep the original scripted lines.
+## Combat and social smarts still run without a model.
+##
+## To turn conversations on after installing Ollama:
+## NPC_AI_ENABLED 1
+##
+## Local Ollama default. Change this if the model is on another machine.
+NPC_AI_ENDPOINT http://127.0.0.1:11434/v1/chat/completions
+##
+## Model name. For Ollama this is the name you pulled, for example llama3.1:8b
+NPC_AI_MODEL llama3.1:8b
+##
+## Optional API key for a remote OpenAI-compatible service. Leave commented for local Ollama.
+## NPC_AI_API_KEY your-key-here
+##
+## Seconds to wait before falling back to scripted lines.
+NPC_AI_TIMEOUT 20
+##
+## Maximum tokens in one NPC reply.
+NPC_AI_MAX_TOKENS 180
+##
+## Maximum conversation requests per player per minute.
+NPC_AI_RATE_LIMIT 8
