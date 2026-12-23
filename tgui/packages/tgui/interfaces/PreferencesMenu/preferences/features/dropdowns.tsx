@@ -63,7 +63,7 @@ export function generateOptions(
 export function FeatureDropdownInput(props: DropdownInputProps) {
   const { serverData, disabled, buttons, handleSetValue, value } = props;
   const dropdownOptions = serverData ? generateOptions(serverData) : [];
-  const displayText = serverData?.display_names?.[value] || String(value);
+  const displayText = serverData?.display_names?.[value] || String(value ?? '');
   return (
     <Dropdown
       buttons={buttons}
@@ -84,7 +84,7 @@ export type FeatureDropdownInputCoreProps = DropdownInputProps & {
 export function FeatureDropdownInputCore(props: FeatureDropdownInputCoreProps) {
   const { serverData, disabled, buttons, handleSetValue, value, populateOptions } = props;
   const dropdownOptions = serverData ? populateOptions(serverData) : [];
-  const displayText = serverData?.display_names?.[value] || String(value);
+  const displayText = serverData?.display_names?.[value] || String(value ?? '');
 
   return (
     <Dropdown
@@ -145,7 +145,7 @@ export function FeatureIconnedDropdownInput(props: IconnedDropdownInputProps) {
     }
   }, [serverData]);
 
-  const displayText = serverData?.display_names?.[value] || String(value);
+  const displayText = serverData?.display_names?.[value] || String(value ?? '');
 
   return (
     <Dropdown

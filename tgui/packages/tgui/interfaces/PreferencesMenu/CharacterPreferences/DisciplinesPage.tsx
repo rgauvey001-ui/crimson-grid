@@ -23,9 +23,10 @@ function DisciplineCard(props: DisciplineCardProps) {
   const { discipline, isClanDiscipline, clanName, isGhoul, level, pointsAvailable, pointsSpent, maxLevelOverride, onDotClick } = props;
   const pointsRemaining = pointsAvailable - pointsSpent;
   const isRare = discipline.rarity === 'rare';
+  const disciplineMax = discipline.max_level || 1;
   const maxLevel = Math.min(
-    isGhoul && isClanDiscipline ? 1 : discipline.max_level,
-    maxLevelOverride ?? discipline.max_level,
+    isGhoul && isClanDiscipline ? 1 : disciplineMax,
+    maxLevelOverride ?? disciplineMax,
   ); // ghouls only get to assign 1 point in each
 
   return (
@@ -61,7 +62,7 @@ function DisciplineCard(props: DisciplineCardProps) {
                   <Box color={isRare ? 'red' : 'label'} textAlign="center">
                     {isRare ? 'Rare Discipline' : 'Common Discipline'}
                   </Box>
-                  {discipline.desc.split('\n').map((line, i) => (
+                  {(discipline.desc || '').split('\n').map((line, i) => (
                     <Box key={i}>{line}</Box>
                   ))}
                 </>
@@ -244,6 +245,9 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
           }}
         >
           {disciplineEntries.map(([path, discipline]) => {
+            if (!discipline) {
+              return null;
+            }
             const level = disciplineLevels[path] ?? 0;
             return (
               <DisciplineCard

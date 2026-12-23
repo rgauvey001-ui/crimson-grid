@@ -330,7 +330,7 @@ function MainFeature(props: MainFeatureProps) {
         <Box
           className={classes([
             'preferences32x32',
-            catalog.icons![currentValue],
+            catalog.icons?.[currentValue] ?? '',
             'centered-image',
           ])}
           style={{
@@ -706,9 +706,11 @@ export function MainPage(props: MainPageProps) {
             {mainFeatures.map(([clothingKey, clothing]) => {
               const catalog = serverData?.[
                 clothingKey
-              ] as FeatureChoicedServerData & {
-                name: string;
-              };
+              ] as
+                | (FeatureChoicedServerData & {
+                    name: string;
+                  })
+                | undefined;
               // DARKPACK EDIT START - Refactor Selections to support the clan reset popup
               // this exists because with the way the default selections work, it would call the createsetpref directly and make us unable to call say, a fancy reset confirmation dialogue for clan changes
               // while this works fine, if you can come up with a better solution that i cant see, plz do
@@ -742,8 +744,8 @@ export function MainPage(props: MainPageProps) {
               // DARKPACK EDIT END
               return (
                 <Stack.Item key={clothingKey}>
-                  {!catalog ? (
-                    // Skeleton button
+                  {!catalog || !catalog.icons ? (
+                    // Skeleton button: missing catalog, or a non-icon pref leaked into features
                     <Button height={4} width={4} disabled />
                   ) : (
                     <MainFeature
