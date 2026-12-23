@@ -179,6 +179,10 @@ export function FeatureNumberInput(
   props: FeatureValueProps<number, number, FeatureNumericData>,
 ) {
   const { serverData, handleSetValue, value } = props;
+  const numericValue =
+    typeof value === 'number' && Number.isFinite(value)
+      ? value
+      : (serverData?.minimum ?? 0);
 
   return (
     <NumberInput
@@ -187,7 +191,7 @@ export function FeatureNumberInput(
       minValue={serverData?.minimum || 0}
       maxValue={serverData?.maximum || 100}
       step={serverData?.step || 1}
-      value={value}
+      value={numericValue}
     />
   );
 }
@@ -236,6 +240,10 @@ export function FeatureValueInput(props: FeatureValueInputProps) {
   }, [data.active_slot, props.value]);
 
   const serverData = useServerPrefs();
+
+  if (!feature?.component) {
+    return null;
+  }
 
   return createElement(feature.component, {
     featureId: props.featureId,

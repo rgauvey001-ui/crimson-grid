@@ -170,7 +170,7 @@ export function CharacterPreferenceWindow(props) {
             </PageButton>
           </Stack.Item>
           {['splat_kindred', 'splat_ghoul', 'splat_kuei_jin', 'splat_mage'].includes(
-            data.character_preferences.misc.splats,
+            data.character_preferences?.misc?.splats,
           ) && (
             <Stack.Item grow>
               <PageButton
@@ -178,7 +178,7 @@ export function CharacterPreferenceWindow(props) {
                 page={Page.Disciplines}
                 setPage={setCurrentPage}
               >
-                {data.character_preferences.misc.splats === 'splat_mage'
+                {data.character_preferences?.misc?.splats === 'splat_mage'
                   ? 'Spheres'
                   : 'Disciplines'}
               </PageButton>

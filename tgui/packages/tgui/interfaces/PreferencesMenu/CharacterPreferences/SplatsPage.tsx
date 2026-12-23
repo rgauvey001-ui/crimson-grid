@@ -67,7 +67,9 @@ type SplatsPerksProps = {
 };
 
 function SplatsPerks(props: SplatsPerksProps) {
-  const { positive, negative, neutral } = props.perks;
+  const positive = props.perks?.positive ?? [];
+  const negative = props.perks?.negative ?? [];
+  const neutral = props.perks?.neutral ?? [];
 
   return (
     <Stack fill justify="space-between">
@@ -133,7 +135,22 @@ function SplatsPageInner(props: SplatsPageInnerProps) {
 
   const currentSplat = splats.filter(([splatsKey]) => {
     return splatsKey === data.character_preferences.misc.splats;
-  })[0][1];
+  })[0]?.[1];
+
+  if (!currentSplat) {
+    return (
+      <Stack vertical fill>
+        <Stack.Item>
+          <Button icon="arrow-left" onClick={props.handleClose}>
+            Go Back
+          </Button>
+        </Stack.Item>
+        <Stack.Item>
+          <Box color="label">Splat data is still loading.</Box>
+        </Stack.Item>
+      </Stack>
+    );
+  }
 
   return (
     <Stack vertical fill>
@@ -232,10 +249,10 @@ function SplatsPageInner(props: SplatsPageInnerProps) {
               <Box mt={1}>
                 <Section title="Lore">
                   <BlockQuote>
-                    {currentSplat.lore.map((text, index) => (
+                    {(currentSplat.lore ?? []).map((text, index) => (
                       <Box key={index} maxWidth="100%">
                         {text}
-                        {index !== currentSplat.lore.length - 1 && (
+                        {index !== (currentSplat.lore?.length ?? 0) - 1 && (
                           <>
                             <br />
                             <br />

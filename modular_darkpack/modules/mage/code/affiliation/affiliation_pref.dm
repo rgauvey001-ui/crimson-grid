@@ -38,15 +38,24 @@
 /datum/preference/numeric/mage_arete
 	savefile_key = "mage_arete"
 	savefile_identifier = PREFERENCE_CHARACTER
-	category = PREFERENCE_CATEGORY_FEATURES
+	// Numeric prefs cannot live in FEATURES: that category is rendered as icon buttons
+	// and indexes catalog.icons[value]. A fresh Mage defaults to Arete 3, which crashed
+	// PreferencesMenu with "Cannot read properties of undefined (reading '3')".
+	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 	priority = PREFERENCE_PRIORITY_WORLD_OF_DARKNESS
 	relevant_inherent_trait = TRAIT_MAGE
+	must_have_relevant_trait = TRUE
 	minimum = MAGE_MIN_ARETE
 	maximum = MAGE_MAX_ARETE
 	step = 1
 
 /datum/preference/numeric/mage_arete/create_default_value()
 	return MAGE_DEFAULT_ARETE
+
+/datum/preference/numeric/mage_arete/deserialize(input, datum/preferences/preferences)
+	if(isnull(input) || input == "")
+		return MAGE_DEFAULT_ARETE
+	return ..()
 
 /datum/preference/numeric/mage_arete/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	get_mage_splat(target)?.set_arete(value)
