@@ -58,11 +58,12 @@ GLOBAL_DATUM_INIT(story_flag_store, /datum/story_flag_store, new)
 	var/list/flags = ensure_ckey(ckey)
 	return flags ? flags.Copy() : list()
 
-/datum/story_flag_store/proc/import_flags(ckey, list/flags)
+/datum/story_flag_store/proc/import_flags(ckey, list/flags, flush_after = TRUE)
 	if(!ckey || !islist(flags))
 		return FALSE
 	by_ckey[ckey] = flags.Copy()
-	flush(ckey)
+	if(flush_after)
+		flush(ckey)
 	return TRUE
 
 /datum/story_flag_store/proc/flush(ckey)

@@ -25,11 +25,16 @@
 	else
 		player_splat_id = splat_pref
 
-	if(possible_job.allowed_splats && !(player_splat_id in possible_job.allowed_splats))
+	var/job_splat_id = player_splat_id
+	// Awakened Mages are still human enough for mortal jobs that already accept ordinary citizens.
+	if(player_splat_id == SPLAT_MAGE && possible_job.allowed_splats && !(SPLAT_MAGE in possible_job.allowed_splats) && (SPLAT_NONE in possible_job.allowed_splats))
+		job_splat_id = SPLAT_NONE
+
+	if(possible_job.allowed_splats && !(job_splat_id in possible_job.allowed_splats))
 		job_debug("[debug_prefix] Error: [get_job_unavailable_error_message(JOB_UNAVAILABLE_SPLAT, possible_job.title)], Player: [player][add_job_to_log ? ", Job: [possible_job]" : ""]")
 		return JOB_UNAVAILABLE_SPLAT
 
-	if(possible_job.splat_slots && (possible_job.splat_slots[player_splat_id] == 0))
+	if(possible_job.splat_slots && (possible_job.splat_slots[job_splat_id] == 0))
 		job_debug("[debug_prefix] Error: [get_job_unavailable_error_message(JOB_UNAVAILABLE_SPLAT_SLOTS, possible_job.title)], Player: [player][add_job_to_log ? ", Job: [possible_job]" : ""]")
 		return JOB_UNAVAILABLE_SPLAT_SLOTS
 

@@ -6,7 +6,7 @@ Module ID: NIGHT_CAMPAIGN
 
 Single-player noir campaign for 2009 San Francisco. Ties together the Night Fixer, named street contacts, and the five raidable strongholds. Kindred and Kuei-Jin get splat-specific beats. Multiplayer is unchanged while `SINGLE_PLAYER` is off.
 
-Story flags live behind `story_flag_get/set/has` and `/datum/story_flag_store`. A persistence backend can be bound later with `GLOB.story_flag_store.bind_backend()`.
+Story flags live behind `story_flag_get/set/has` and `/datum/story_flag_store`. In single-player, the solo campaign binds a backend with `GLOB.story_flag_store.bind_backend()` so Fog Ledger progress saves per ckey and character slot.
 
 ### How to play
 
