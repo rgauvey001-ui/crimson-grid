@@ -28,6 +28,7 @@ SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 - Named street contacts with rumors, leads, trade, bribery, intimidation, and feeding hooks
 - Repeatable Night Contracts
 - Enemy strongholds with leaders, guards, and loot caches
+- City Night overlay (separate module): district control, faction reputation, NPC memory, heat, and city events
 
 ### How to play solo
 
