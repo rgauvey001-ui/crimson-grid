@@ -15,14 +15,18 @@ type DisciplineCardProps = {
   level: number;
   pointsAvailable: number;
   pointsSpent: number;
+  maxLevelOverride?: number;
   onDotClick: (position: number) => void;
 };
 
 function DisciplineCard(props: DisciplineCardProps) {
-  const { discipline, isClanDiscipline, clanName, isGhoul, level, pointsAvailable, pointsSpent, onDotClick } = props;
+  const { discipline, isClanDiscipline, clanName, isGhoul, level, pointsAvailable, pointsSpent, maxLevelOverride, onDotClick } = props;
   const pointsRemaining = pointsAvailable - pointsSpent;
   const isRare = discipline.rarity === 'rare';
-  const maxLevel = isGhoul && isClanDiscipline ? 1 : discipline.max_level; // ghouls only get to assign 1 point in each
+  const maxLevel = Math.min(
+    isGhoul && isClanDiscipline ? 1 : discipline.max_level,
+    maxLevelOverride ?? discipline.max_level,
+  ); // ghouls only get to assign 1 point in each
 
   return (
     <Box
@@ -129,6 +133,8 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
   const isGhoul = data.character_preferences.misc.splats === 'splat_ghoul';
   const isKueiJin =
     data.character_preferences.misc.splats === 'splat_kuei_jin';
+  const isMage = data.character_preferences.misc.splats === 'splat_mage';
+  const mageArete = data.mage_arete ?? 3;
   const pointsSpent = data.discipline_points_spent ?? 0;
   const tier = data.discipline_tier ?? 'Fledgling';
   const tierDetails = data.discipline_tier_details ?? '';
@@ -139,10 +145,18 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
   };
   const disciplineEntries = Object.entries(disciplines).filter(([path]) => {
     const isKueiJinArt = path.includes('/datum/discipline/kuei_jin/');
+    const isMageSphere = path.includes('/datum/discipline/mage/');
+    if (isMage) {
+      return isMageSphere;
+    }
     if (isKueiJin) {
       return isKueiJinArt && !path.includes('/chi_mend');
     }
-    return !isKueiJinArt && (clanDisciplines.has(path) || path in disciplineLevels);
+    return (
+      !isKueiJinArt &&
+      !isMageSphere &&
+      (clanDisciplines.has(path) || path in disciplineLevels)
+    );
   });
   const pointsAvailable = isGhoul
     ? Math.max(3, disciplineEntries.length)
@@ -169,7 +183,7 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
         <Stack vertical align="center">
           <Stack.Item>
             <Box fontSize={1.5} bold textAlign="center">
-              Disciplines
+              {isMage ? 'Spheres' : 'Disciplines'}
             </Box>
           </Stack.Item>
           <Stack.Item>
@@ -198,9 +212,11 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
       <Stack.Item>
         <Box color="label" textAlign="center">
           <i>
-            {isGhoul
-              ? 'Ghouls only have access to a maximum of one dot in each discipline. To unlock more, the Ghoul must be embraced.'
-              : "A Kindred's immortal age determines their dot balance. The higher their age, the more dots they can assign."}
+            {isMage
+              ? `Arete ${mageArete} caps every Sphere. Your affiliation marks an affinity Sphere.`
+              : isGhoul
+                ? 'Ghouls only have access to a maximum of one dot in each discipline. To unlock more, the Ghoul must be embraced.'
+                : "A Kindred's immortal age determines their dot balance. The higher their age, the more dots they can assign."}
           </i>
         </Box>
         <Box color="label" textAlign="center">
@@ -230,6 +246,7 @@ function DisciplinesInner(props: DisciplinesInnerProps) {
                 level={level}
                 pointsAvailable={pointsAvailable}
                 pointsSpent={pointsSpent}
+                maxLevelOverride={isMage ? mageArete : undefined}
                 onDotClick={(position) => handleDotClick(path, position, level)}
               />
             );

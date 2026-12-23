@@ -23,7 +23,10 @@
 	var/datum/splat/vampire/vampire = get_vampire_splat(character)
 	if(vampire)
 		return vampire
-	return get_kuei_jin_splat(character)
+	var/datum/splat/kuei_jin/kuei_jin = get_kuei_jin_splat(character)
+	if(kuei_jin)
+		return kuei_jin
+	return get_mage_splat(character)
 
 /proc/get_kindred_splat(mob/character)
 	RETURN_TYPE(/datum/splat/vampire/kindred)

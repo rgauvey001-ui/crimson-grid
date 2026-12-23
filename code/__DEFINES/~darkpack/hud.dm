@@ -12,3 +12,6 @@
 #define HUD_MOB_YIN_CHI "mob_yin_chi"
 #define HUD_MOB_YANG_CHI "mob_yang_chi"
 
+#define HUD_MOB_QUINTESSENCE "mob_quintessence"
+#define HUD_MOB_PARADOX "mob_paradox"
+

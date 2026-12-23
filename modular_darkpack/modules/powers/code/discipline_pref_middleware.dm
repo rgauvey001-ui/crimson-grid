@@ -23,7 +23,7 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	if(!client?.prefs)
 		return TRUE
 	var/splat = client.prefs.read_preference(/datum/preference/choiced/splats)
-	if(!ispath(splat, /datum/splat/vampire) && !ispath(splat, /datum/splat/kuei_jin))
+	if(!ispath(splat, /datum/splat/vampire) && !ispath(splat, /datum/splat/kuei_jin) && !ispath(splat, /datum/splat/mage))
 		return TRUE
 
 	// check for at least one discipline, store how many discipline points spent, count how many disciplines they have
@@ -45,6 +45,8 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 		discipline_points_budget = get_ghoul_discipline_budget(discipline_count)["points"]
 	else if(ispath(splat, /datum/splat/kuei_jin))
 		discipline_points_budget = get_kuei_jin_discipline_budget()["points"]
+	else if(ispath(splat, /datum/splat/mage))
+		discipline_points_budget = get_mage_sphere_budget(client.prefs.read_preference(/datum/preference/numeric/mage_arete))["points"]
 
 	// we are assuming that diablerists gain discipline points or disciplines, and ghouls may potentially have these set higher than they can normally achieve.
 	if(discipline_points_spent > discipline_points_budget && !client.prefs.read_preference(/datum/preference/toggle/diablerist) && !ispath(splat, /datum/splat/vampire/ghoul))
@@ -52,7 +54,7 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 		return FALSE
 
 	if(!has_any_discipline)
-		var/choice = tgui_alert(src, "You have not allocated any discipline dots! As a precaution, you will automatically be assigned 1 dot in each of your clan's common disciplines when you spawn.", "Disciplines Not Configured", list("I understand", "Go Back"))
+		var/choice = tgui_alert(src, "You have not allocated any [ispath(splat, /datum/splat/mage) ? "Sphere" : "discipline"] dots! As a precaution, you will automatically be assigned 1 dot in your affinity [ispath(splat, /datum/splat/mage) ? "Sphere" : "disciplines"] when you spawn.", "[ispath(splat, /datum/splat/mage) ? "Spheres" : "Disciplines"] Not Configured", list("I understand", "Go Back"))
 		return choice == "I understand"
 	return TRUE
 
@@ -146,8 +148,10 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 
 	var/is_ghoul = ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/vampire/ghoul)
 	var/is_kuei_jin = ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/kuei_jin)
+	var/is_mage = ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/mage)
 	data["clan_disciplines"] = list()
 	data["clan_name"] = null
+	data["mage_arete"] = MAGE_DEFAULT_ARETE
 	var/clan_value = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
 	if(is_kuei_jin)
 		var/dharma_value = preferences.read_preference(/datum/preference/choiced/subsplat/dharma)
@@ -157,6 +161,13 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 			if(discipline_type == /datum/discipline/kuei_jin/chi_mend)
 				continue
 			data["clan_disciplines"] += "[discipline_type]"
+	if(is_mage)
+		var/affiliation_value = preferences.read_preference(/datum/preference/choiced/subsplat/mage_affiliation)
+		var/datum/subsplat/mage_affiliation/affiliation_datum = get_mage_affiliation_datum(affiliation_value)
+		data["clan_name"] = affiliation_datum?.name
+		data["mage_arete"] = preferences.read_preference(/datum/preference/numeric/mage_arete) || MAGE_DEFAULT_ARETE
+		if(affiliation_datum?.affinity_sphere)
+			data["clan_disciplines"] += "[affiliation_datum.affinity_sphere]"
 
 	var/discipline_count = 0
 	var/list/counted_discs = list()
@@ -176,6 +187,8 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	var/list/budget_info
 	if(is_kuei_jin)
 		budget_info = get_kuei_jin_discipline_budget()
+	else if(is_mage)
+		budget_info = get_mage_sphere_budget(preferences.read_preference(/datum/preference/numeric/mage_arete))
 	else if(is_ghoul)
 		budget_info = get_ghoul_discipline_budget(discipline_count)
 	else
@@ -216,6 +229,14 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 		"points" = 8,
 		"tier" = "Kuei-Jin",
 		"details" = "As a Kuei-Jin, you cultivate Chi arts rather than Kindred Disciplines. Assign dots among Demon Shintai, Yin Prana, Yang Prana, and Chi'iu Muh. Your Dharma grants a starting affinity, but the Hungry Dead may still learn any of the four arts.",
+	)
+
+/proc/get_mage_sphere_budget(arete = MAGE_DEFAULT_ARETE)
+	arete = clamp(arete || MAGE_DEFAULT_ARETE, MAGE_MIN_ARETE, MAGE_MAX_ARETE)
+	return list(
+		"points" = 6 + arete,
+		"tier" = "Awakened",
+		"details" = "As a Mage, you assign Sphere dots rather than Disciplines. Arete caps every Sphere. Your affiliation grants an affinity Sphere, but an Awakened will may study any of the nine. Coincidental workings are cheaper. Vulgar magick witnessed by Sleepers or other players raises Paradox.",
 	)
 
 /proc/get_ghoul_discipline_budget(discipline_count = 0)
@@ -270,6 +291,11 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	if(new_level < 0 || new_level > 5)
 		return FALSE
 
+	if(ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/mage))
+		var/arete = preferences.read_preference(/datum/preference/numeric/mage_arete) || MAGE_DEFAULT_ARETE
+		if(new_level > arete)
+			return FALSE
+
 	if(ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/vampire/ghoul) && new_level > 1)
 		var/clan_value = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
 		var/datum/subsplat/vampire_clan/clan_datum = clan_value ? get_vampire_clan(clan_value) : null
@@ -278,8 +304,14 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 				if("[disc_type]" == discipline)
 					return FALSE
 
-	var/immortal_age = preferences.read_preference(/datum/preference/numeric/immortal_age)
-	var/list/budget_info = get_discipline_point_budget(immortal_age)
+	var/list/budget_info
+	if(ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/mage))
+		budget_info = get_mage_sphere_budget(preferences.read_preference(/datum/preference/numeric/mage_arete))
+	else if(ispath(preferences.read_preference(/datum/preference/choiced/splats), /datum/splat/kuei_jin))
+		budget_info = get_kuei_jin_discipline_budget()
+	else
+		var/immortal_age = preferences.read_preference(/datum/preference/numeric/immortal_age)
+		budget_info = get_discipline_point_budget(immortal_age)
 	var/point_budget = budget_info["points"]
 	var/old_level = preferences.discipline_levels[discipline] || 0
 	var/current_total = 0
@@ -340,6 +372,7 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 		return
 
 	var/is_kuei_jin = !!get_kuei_jin_splat(character)
+	var/is_mage = !!get_mage_splat(character)
 	var/has_any = FALSE // does this hoe even HAVE ANY
 	for(var/disc_path in discipline_levels)
 		if(discipline_levels[disc_path])
@@ -352,6 +385,14 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 			for(var/disc_type in dharma?.dharma_disciplines)
 				if(!ispath(disc_type, /datum/discipline))
 					continue
+				discipline_levels["[disc_type]"] = 1
+				var/result = character.change_st_power_level(disc_type, 1)
+				if(!result)
+					character.give_st_power(disc_type, 1)
+		else if(is_mage)
+			var/datum/subsplat/mage_affiliation/affiliation = character.get_mage_affiliation()
+			var/disc_type = affiliation?.affinity_sphere
+			if(ispath(disc_type, /datum/discipline))
 				discipline_levels["[disc_type]"] = 1
 				var/result = character.change_st_power_level(disc_type, 1)
 				if(!result)
@@ -376,9 +417,16 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 				continue
 			if(!is_kuei_jin && ispath(discipline, /datum/discipline/kuei_jin))
 				continue
+			if(is_mage && !ispath(discipline, /datum/discipline/mage))
+				continue
+			if(!is_mage && ispath(discipline, /datum/discipline/mage))
+				continue
 			var/level = discipline_levels[disc_path]
 			if(!level)
 				continue // prevent removing the disc by stopping here if they put 0 in it
+			if(is_mage)
+				var/datum/splat/mage/mage = get_mage_splat(character)
+				level = min(level, mage?.arete || MAGE_DEFAULT_ARETE)
 			var/result = character.change_st_power_level(discipline, level)
 			if(!result)
 				character.give_st_power(discipline, level) // load em up

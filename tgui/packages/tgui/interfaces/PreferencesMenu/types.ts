@@ -244,6 +244,7 @@ export type PreferencesMenuData = {
   discipline_levels: Record<string, number>;
   clan_disciplines: string[];
   clan_name: string | null;
+  mage_arete?: number;
   discipline_points_available: number;
   discipline_points_spent: number;
   discipline_tier: string;
