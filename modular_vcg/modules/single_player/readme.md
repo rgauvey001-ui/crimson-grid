@@ -29,6 +29,7 @@ SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 - Repeatable Night Contracts
 - Enemy strongholds with leaders, guards, and loot caches
 - City Night overlay (separate module): district control, faction reputation, NPC memory, heat, and city events
+- Persistent solo campaign: XP, cash, gear, reputation, havens, ghouls, and herd (see `modular_vcg/modules/solo_campaign/readme.md`)
 
 ### How to play solo
 
@@ -37,6 +38,8 @@ SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 3. Use **Night Contracts**, talk to Marisol "Moth" Varga, or use a contract board.
 4. Buy leads from informants, raid marked strongholds, and turn work in for cash, gear, blood, and reputation.
 5. Open **Fog Ledger** for the single-player story campaign. See `modular_vcg/modules/night_campaign/readme.md`.
+6. Open **City Status** for district control, heat, and turf. See `modular_vcg/modules/city_night/readme.md`.
+7. Open **Campaign Ledger** to keep progress between nights, claim a haven, bind ghouls, and keep a herd.
 
 ### TG / core file changes
 
