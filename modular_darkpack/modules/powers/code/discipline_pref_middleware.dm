@@ -215,7 +215,7 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	return list(
 		"points" = 8,
 		"tier" = "Kuei-Jin",
-		"details" = "As a Kuei-Jin, you cultivate Chi arts rather than Kindred Disciplines. Assign dots among Demon Shintai, Yin Prana, Yang Prana, and Chi'iu Muh. Your Dharma grants a starting affinity, but the Hungry Dead may still learn any of the four arts.",
+		"details" = "As a Kuei-Jin, you cultivate Chi arts rather than Kindred Disciplines. Assign up to 8 dots, max 3 per art, among Demon Shintai, Yin Prana, Yang Prana, Chi'iu Muh, Bone Shintai, Flesh Shintai, Jade Shintai, Ghost-Flame Shintai, Black Wind, and Tapestry. Your Dharma grants a starting affinity, but the Hungry Dead may still learn any of these arts.",
 	)
 
 /proc/get_ghoul_discipline_budget(discipline_count = 0)

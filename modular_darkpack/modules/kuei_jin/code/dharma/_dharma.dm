@@ -26,6 +26,8 @@
 /datum/subsplat/dharma/show_lore(mob/user)
 	. = ..()
 	to_chat(user, span_notice("<br>CHI AFFINITY: [chi_affinity]"))
+	to_chat(user, span_notice("VIRTUES: [virtue_text()]"))
+	to_chat(user, span_notice("SINS: [sin_text()]"))
 	if(length(dharma_disciplines))
 		var/list/discipline_names = list()
 		for(var/discipline_type in dharma_disciplines)

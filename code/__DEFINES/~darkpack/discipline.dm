@@ -111,6 +111,12 @@
 #define DISCIPLINE_YANG_PRANA "yang_prana"
 #define DISCIPLINE_EQUILIBRIUM "equilibrium"
 #define DISCIPLINE_CHI_MEND "chi_mend"
+#define DISCIPLINE_BONE_SHINTAI "bone_shintai"
+#define DISCIPLINE_FLESH_SHINTAI "flesh_shintai"
+#define DISCIPLINE_JADE_SHINTAI "jade_shintai"
+#define DISCIPLINE_GHOST_FLAME "ghost_flame_shintai"
+#define DISCIPLINE_BLACK_WIND "black_wind"
+#define DISCIPLINE_TAPESTRY "tapestry"
 
 
 

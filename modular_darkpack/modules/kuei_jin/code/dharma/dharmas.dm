@@ -11,6 +11,7 @@
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/demon_shintai,
 		/datum/discipline/kuei_jin/yang_prana,
+		/datum/discipline/kuei_jin/ghost_flame_shintai,
 	)
 
 /datum/subsplat/dharma/song_of_the_shadow
@@ -26,6 +27,7 @@
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/yin_prana,
 		/datum/discipline/kuei_jin/equilibrium,
+		/datum/discipline/kuei_jin/bone_shintai,
 	)
 
 /datum/subsplat/dharma/thousand_whispers
@@ -41,6 +43,7 @@
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/equilibrium,
 		/datum/discipline/kuei_jin/yin_prana,
+		/datum/discipline/kuei_jin/flesh_shintai,
 	)
 
 /datum/subsplat/dharma/thrashing_dragon
@@ -56,6 +59,7 @@
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/yang_prana,
 		/datum/discipline/kuei_jin/demon_shintai,
+		/datum/discipline/kuei_jin/black_wind,
 	)
 
 /datum/subsplat/dharma/resplendent_crane
@@ -71,4 +75,5 @@
 	dharma_disciplines = list(
 		/datum/discipline/kuei_jin/equilibrium,
 		/datum/discipline/kuei_jin/yang_prana,
+		/datum/discipline/kuei_jin/jade_shintai,
 	)
