@@ -10,7 +10,7 @@
 	if(!strategy)
 		strategy = new()
 	var/mob/living/current = controller.blackboard[BB_CURRENT_TARGET]
-	if(isliving(current) && strategy.is_valid_target(subject, current, SMART_NPC_VISION_RANGE + 2, controller))
+	if(isliving(current) && strategy.is_valid_target(subject, current, SMART_NPC_VISION_RANGE + 2, controller) && smart_npc_valid_combat_target(subject, current))
 		subject.danger_source = current
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 	if(isliving(current))
@@ -18,21 +18,15 @@
 		if(subject.danger_source == current)
 			subject.end_combat()
 	var/role = controller.blackboard[BB_SMART_NPC_ROLE] || smart_npc_role_for(subject)
-	if(role == SMART_NPC_ROLE_FRIENDLY && !subject.danger_source)
+	if((role == SMART_NPC_ROLE_FRIENDLY || role == SMART_NPC_ROLE_STREET) && !subject.danger_source && !subject.last_attacker)
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
 	var/mob/living/picked = strategy.pick_target(subject, SMART_NPC_VISION_RANGE)
 	if(!picked && subject.danger_source && strategy.is_valid_target(subject, subject.danger_source, SMART_NPC_VISION_RANGE + 3, controller))
 		picked = subject.danger_source
 	if(!picked)
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
-	if(role == SMART_NPC_ROLE_STREET && !subject.aggressive && subject.danger_source != picked && subject.last_attacker != picked)
+	if(!smart_npc_valid_combat_target(subject, picked))
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
-	if(role == SMART_NPC_ROLE_FRIENDLY && subject.danger_source != picked && subject.last_attacker != picked)
-		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
-	if(istype(subject, /mob/living/carbon/human/npc/city_night_patrol) && picked.client && city_night_mode() && SScitynight)
-		var/mob/living/carbon/human/npc/city_night_patrol/patrol = subject
-		if(ishuman(picked) && !SScitynight.patrol_is_hostile_to(patrol, picked) && subject.last_attacker != picked)
-			return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
 	controller.set_blackboard_key(BB_CURRENT_TARGET, picked)
 	if(picked.client)
 		subject.Aggro(picked, FALSE)
@@ -212,7 +206,6 @@
 		subject.spotted_bodies += body
 		controller.set_blackboard_key(BB_SMART_NPC_INVESTIGATE, get_turf(body))
 		subject.realistic_say(pick("That's a body.", "Somebody call it in.", "Don't touch that."))
-		smart_npc_alert_allies(subject, body)
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 	return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
 

@@ -14,9 +14,15 @@
 		return
 	fire_random_event()
 
+/// TRUE when this city event would spawn a squad that can jump the player.
+/proc/city_night_event_is_ambush(roll)
+	return roll == 1 || roll == 3 || roll == 5 || roll == 6 || roll == 9
+
 /datum/controller/subsystem/citynight/proc/fire_random_event()
 	var/datum/city_night_district/district = pick(districts)
 	var/roll = rand(1, 10)
+	if(city_night_event_is_ambush(roll) && !single_player_random_attacks())
+		roll = pick(2, 4, 7, 8, 10)
 	switch(roll)
 		if(1)
 			event_gang_war(district)
@@ -161,6 +167,8 @@
 					set_campaign_flag(player, "skirmish_won", TRUE)
 
 /datum/controller/subsystem/citynight/proc/process_heat_responses()
+	if(!single_player_heat_crackdowns())
+		return
 	for(var/mob/living/carbon/human/player as anything in GLOB.player_list)
 		if(!player.client)
 			continue

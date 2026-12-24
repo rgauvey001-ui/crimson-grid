@@ -75,3 +75,4 @@
 	icon_state = "x"
 	invisibility = INVISIBILITY_OBSERVER
 	anchored = TRUE
+	density = FALSE

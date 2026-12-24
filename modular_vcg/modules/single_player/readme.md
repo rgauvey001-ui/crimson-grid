@@ -18,13 +18,20 @@ That file is already included from `config/crimson/config.txt`. Optional:
 SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 ```
 
+Random street attacks and heat crackdowns stay off unless you uncomment:
+
+```
+SINGLE_PLAYER_RANDOM_ATTACKS
+SINGLE_PLAYER_HEAT_CRACKDOWNS
+```
+
 ### What it changes
 
 - Shorter lobby, setup-failure recovery, and local splat/clan whitelist bypass
 - Timed torpor and stake recovery
 - Self-service night clinic
 - Shops usable without a clerk
-- Darkpack events allowed at 1 player
+- Darkpack invasion events stay off in solo unless `SINGLE_PLAYER_RANDOM_ATTACKS` is on
 - Named street contacts with rumors, leads, trade, bribery, intimidation, and feeding hooks
 - Repeatable Night Contracts
 - Enemy strongholds with leaders, guards, and loot caches

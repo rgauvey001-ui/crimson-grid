@@ -8848,6 +8848,8 @@
 #include "modular_vcg\modules\smart_npc\code\_defines.dm"
 #include "modular_vcg\modules\smart_npc\code\config.dm"
 #include "modular_vcg\modules\smart_npc\code\helpers.dm"
+#include "modular_vcg\modules\smart_npc\code\hostility.dm"
+#include "modular_vcg\modules\smart_npc\code\visibility.dm"
 #include "modular_vcg\modules\smart_npc\code\targeting.dm"
 #include "modular_vcg\modules\smart_npc\code\controller.dm"
 #include "modular_vcg\modules\smart_npc\code\decorators.dm"

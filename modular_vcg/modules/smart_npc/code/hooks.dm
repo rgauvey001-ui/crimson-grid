@@ -5,6 +5,23 @@
 	. = ..()
 	if(smart_npc_should_control(src) && !ai_controller)
 		ai_controller = new /datum/ai_controller/smart_npc(src)
+	smart_npc_restore_appearance(src)
+
+/mob/living/carbon/human/npc/handle_attacked(datum/source, atom/attacker, attack_flags)
+	if(!(attack_flags & (ATTACKER_STAMINA_ATTACK|ATTACKER_SHOVING)))
+		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, CRIME_FIREFIGHT, get_turf(src))
+		if(isliving(attacker))
+			smart_npc_alert_allies(src, attacker)
+	Aggro(attacker, TRUE)
+
+/mob/living/carbon/human/npc/handle_bumped(mob/living/carbon/human/npc/source, mob/living/bumping)
+	SIGNAL_HANDLER
+	if(smart_npc_should_yield(source) && isliving(bumping))
+		smart_npc_yield_from(source, bumping)
+		return
+	if(bumping.can_mobswap_with(source))
+		return
+	source.Annoy(bumping)
 
 /mob/living/carbon/human/npc/examine(mob/user)
 	. = ..()
@@ -13,16 +30,17 @@
 
 /mob/living/carbon/human/npc/handle_automated_movement()
 	if(smart_npc_ai_awake(src))
-		if(danger_source && !ai_controller.blackboard[BB_CURRENT_TARGET] && !smart_npc_cannot_see(src, danger_source))
+		if(danger_source && !ai_controller.blackboard[BB_CURRENT_TARGET] && !smart_npc_cannot_see(src, danger_source) && smart_npc_valid_combat_target(src, danger_source))
 			ai_controller.set_blackboard_key(BB_CURRENT_TARGET, danger_source)
 		return
 	return ..()
 
 /mob/living/carbon/human/npc/Life(seconds_per_tick, times_fired)
 	. = ..()
+	smart_npc_restore_appearance(src)
 	if(!smart_npc_ai_awake(src) || IS_UNCONSCIOUS_OR_CRIT(src))
 		return
-	if(danger_source && ai_controller && !ai_controller.blackboard[BB_CURRENT_TARGET] && !smart_npc_cannot_see(src, danger_source))
+	if(danger_source && ai_controller && !ai_controller.blackboard[BB_CURRENT_TARGET] && !smart_npc_cannot_see(src, danger_source) && smart_npc_valid_combat_target(src, danger_source))
 		ai_controller.set_blackboard_key(BB_CURRENT_TARGET, danger_source)
 
 /mob/living/carbon/human/proc/smart_npc_grant_talk_verb()

@@ -173,7 +173,10 @@ SUBSYSTEM_DEF(citynight)
 	if(amount > 0 && now != old)
 		to_chat(user, span_warning("Heat [now]/[CITY_NIGHT_HEAT_MAX] ([city_night_heat_label(now)]) - [reason]."))
 	if(old < CITY_NIGHT_HEAT_CRACKDOWN && now >= CITY_NIGHT_HEAT_CRACKDOWN)
-		to_chat(user, span_userdanger("The city has your scent. Expect crackdowns."))
+		if(single_player_heat_crackdowns())
+			to_chat(user, span_userdanger("The city has your scent. Expect crackdowns."))
+		else
+			to_chat(user, span_warning("Heat is high, but no crackdown squads are coming unless you pick a fight."))
 
 /datum/controller/subsystem/citynight/proc/decay_heat()
 	for(var/key in heat)
@@ -347,18 +350,11 @@ SUBSYSTEM_DEF(citynight)
 /datum/controller/subsystem/citynight/proc/patrol_is_hostile_to(mob/living/carbon/human/npc/city_night_patrol/patrol, mob/living/carbon/human/player)
 	if(npc_is_bound_to(patrol, player))
 		return FALSE
-	var/rep = get_faction_reputation(player, patrol.faction_id)
-	if(get_allegiance(player) == patrol.faction_id && rep >= CITY_NIGHT_REP_WARY)
+	if(!single_player_heat_crackdowns())
 		return FALSE
-	if(rep <= CITY_NIGHT_REP_HOSTILE)
-		return TRUE
-	var/datum/city_night_faction/faction = get_faction(patrol.faction_id)
-	if(faction?.hostile_to_kindred && (get_kindred_splat(player) || get_vampire_splat(player) || get_kuei_jin_splat(player)))
-		if(rep < CITY_NIGHT_REP_KNOWN)
-			return TRUE
 	if(get_heat(player) >= CITY_NIGHT_HEAT_CRACKDOWN && patrol.faction_id == CITY_NIGHT_FACTION_SFPD)
 		return TRUE
-	if(rep <= CITY_NIGHT_REP_WARY)
+	if(get_heat(player) >= CITY_NIGHT_HEAT_PURGE)
 		return TRUE
 	return FALSE
 
@@ -677,6 +673,8 @@ SUBSYSTEM_DEF(citynight)
 		sync_strongholds()
 
 /datum/controller/subsystem/citynight/proc/maybe_skirmish()
+	if(!single_player_random_attacks())
+		return
 	if(world.time < next_skirmish)
 		return
 	next_skirmish = world.time + rand(120 SECONDS, 190 SECONDS)

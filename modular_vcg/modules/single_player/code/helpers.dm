@@ -2,6 +2,14 @@
 /proc/single_player_mode()
 	return CONFIG_GET(flag/single_player)
 
+/// TRUE when solo nights may spawn unsolicited attack squads, roaming threats, and raids.
+/proc/single_player_random_attacks()
+	return single_player_mode() && CONFIG_GET(flag/single_player_random_attacks)
+
+/// TRUE when solo heat may spawn crackdown, purge, or manhunt squads.
+/proc/single_player_heat_crackdowns()
+	return single_player_mode() && CONFIG_GET(flag/single_player_heat_crackdowns)
+
 /// Pays a living human in cash and, if they have an account, a matching bank deposit note.
 /proc/single_player_pay(mob/living/carbon/human/recipient, amount, reason = "Night contract")
 	if(!istype(recipient) || amount <= 0)

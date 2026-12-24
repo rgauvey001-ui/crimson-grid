@@ -15,6 +15,7 @@ SUBSYSTEM_DEF(smartnpc)
 
 /datum/controller/subsystem/smartnpc/fire(resumed)
 	poll_requests()
+	smart_npc_tick_visibility_and_yield()
 
 /datum/controller/subsystem/smartnpc/stat_entry(msg)
 	msg = "Talk:[length(pending_requests)] Mem:[length(conversation_memory)]"

@@ -55,7 +55,7 @@
 		if(COOLDOWN_FINISHED(src, patrol_bark) && prob(25))
 			COOLDOWN_START(src, patrol_bark, 20 SECONDS)
 			realistic_say(bark_line)
-		if(SScitynight.patrol_is_hostile_to(src, prey))
+		if(single_player_heat_crackdowns() && SScitynight.patrol_is_hostile_to(src, prey))
 			Aggro(prey, FALSE)
 		break
 
@@ -85,7 +85,7 @@
 	for(var/mob/living/carbon/human/prey in oviewers(7, src))
 		if(!prey.client)
 			continue
-		if(SScitynight.get_heat(prey) >= CITY_NIGHT_HEAT_CRACKDOWN)
+		if(single_player_heat_crackdowns() && SScitynight.get_heat(prey) >= CITY_NIGHT_HEAT_CRACKDOWN)
 			realistic_say("We've had calls. You match a description.")
 			Aggro(prey, FALSE)
 		break

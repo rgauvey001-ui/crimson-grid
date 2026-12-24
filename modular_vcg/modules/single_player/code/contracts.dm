@@ -12,6 +12,10 @@
 	var/obj/item/needed_item
 	var/progress_text = "Not started."
 	var/datum/weakref/owner_ref
+	var/pending_target_type
+	var/turf/pending_target_turf
+	var/pending_target_name
+	var/spawned_target = FALSE
 
 /datum/single_player_contract/proc/owner()
 	return owner_ref?.resolve()
@@ -20,6 +24,28 @@
 	owner_ref = WEAKREF(hunter)
 	status = SINGLE_PLAYER_CONTRACT_ACTIVE
 	progress_text = "Accepted. Follow the Night Contracts tracker."
+	spawn_pending_target()
+
+/// Hunt and bounty marks stay off the street until the player takes the job.
+/datum/single_player_contract/proc/spawn_pending_target()
+	if(spawned_target || !pending_target_type || !pending_target_turf)
+		return
+	var/mob/living/mark = new pending_target_type(pending_target_turf)
+	if(pending_target_name && ishuman(mark))
+		var/mob/living/carbon/human/human_mark = mark
+		human_mark.name = pending_target_name
+		human_mark.real_name = pending_target_name
+	target = mark
+	spawned_target = TRUE
+
+/datum/single_player_contract/proc/clear_spawned_target()
+	if(!spawned_target)
+		return
+	var/mob/living/living_target = target
+	if(istype(living_target) && !QDELETED(living_target) && living_target.stat != DEAD)
+		qdel(living_target)
+	target = null
+	spawned_target = FALSE
 
 /datum/single_player_contract/proc/refresh_progress()
 	if(status != SINGLE_PLAYER_CONTRACT_ACTIVE && status != SINGLE_PLAYER_CONTRACT_READY)
@@ -31,6 +57,9 @@
 	switch(category)
 		if(SINGLE_PLAYER_CONTRACT_BOUNTY, SINGLE_PLAYER_CONTRACT_HUNT)
 			var/mob/living/living_target = target
+			if(!spawned_target)
+				progress_text = "The mark is not on the street until you take the job."
+				return
 			if(QDELETED(target) || (istype(living_target) && living_target.stat == DEAD))
 				status = SINGLE_PLAYER_CONTRACT_READY
 				progress_text = "Target down. Return to the Night Fixer or a contract board to collect."
