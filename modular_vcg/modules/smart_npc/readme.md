@@ -6,7 +6,7 @@ Module ID: SMART_NPC
 
 ### Description:
 
-Human NPCs use the existing AI controller and behavior-tree system. They take cover, flank, focus wounded targets, retreat and recover, call nearby allies, pick guns or melee, flee fire, ignore obfuscated or invisible targets, investigate bodies, and alert their crew. Bosses change tactics as they lose health. Mortal fighters can surrender or bargain when they are nearly dead. Named NPCs greet remembered players, react to City Night heat and reputation, and refuse service when hostile.
+Human NPCs use the existing AI controller and behavior-tree system. They take cover, flank, focus wounded targets, retreat and recover, call nearby crew, pick guns or melee, flee fire, ignore obfuscated or invisible targets, investigate bodies, and alert their crew. Street NPCs and named faces do not start fights. They only fight back after they are attacked, and unrelated bystanders stay out of it. Stronghold crews, accepted contract marks, and Fog Ledger bosses still defend their ground. Bosses change tactics as they lose health. Mortal fighters can surrender or bargain when they are nearly dead. Named NPCs greet remembered players, react to City Night heat and reputation, and refuse service when hostile.
 
 Named NPCs can also hold a short in-character conversation. If a local or remote language model is enabled, replies are generated asynchronously. If the model is off, offline, or slow, the NPC falls back to the existing scripted lines. The server never waits on the model.
 
@@ -77,6 +77,7 @@ If Ollama is not running, the NPC still talks. They just use the old scripted li
 
 - `tgstation.dme`: includes for this module
 - `config/crimson/config.txt`: includes `npc_ai.txt`
+- `config/crimson/single_player.txt`: optional `SINGLE_PLAYER_RANDOM_ATTACKS` and `SINGLE_PLAYER_HEAT_CRACKDOWNS`
 
 ### Modular Overrides:
 

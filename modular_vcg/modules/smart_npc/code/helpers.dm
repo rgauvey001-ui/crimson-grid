@@ -22,8 +22,16 @@
 		|| istype(subject, /mob/living/carbon/human/npc/single_player_hostile/pentex/leader) \
 		|| istype(subject, /mob/living/carbon/human/npc/night_campaign/silas_venn))
 		return SMART_NPC_ROLE_BOSS
-	if(subject.aggressive || subject.hostile && (istype(subject, /mob/living/carbon/human/npc/single_player_hostile) || istype(subject, /mob/living/carbon/human/npc/city_night_patrol) || istype(subject, /mob/living/carbon/human/npc/city_night_investigator) || istype(subject, /mob/living/carbon/human/npc/city_night_warparty) || istype(subject, /mob/living/carbon/human/npc/bandit) || istype(subject, /mob/living/carbon/human/npc/police)))
+	if(istype(subject, /mob/living/carbon/human/npc/solo_campaign_ghoul) || istype(subject, /mob/living/carbon/human/npc/solo_campaign_vessel))
+		return SMART_NPC_ROLE_FRIENDLY
+	if(istype(subject, /mob/living/carbon/human/npc/single_player_hostile) \
+		|| istype(subject, /mob/living/carbon/human/npc/city_night_warparty) \
+		|| istype(subject, /mob/living/carbon/human/npc/solo_campaign_raider))
 		return SMART_NPC_ROLE_HOSTILE
+	if(istype(subject, /mob/living/carbon/human/npc/city_night_patrol) || istype(subject, /mob/living/carbon/human/npc/city_night_investigator))
+		if(single_player_heat_crackdowns())
+			return SMART_NPC_ROLE_HOSTILE
+		return SMART_NPC_ROLE_STREET
 	if(smart_npc_is_named(subject))
 		return SMART_NPC_ROLE_FRIENDLY
 	return SMART_NPC_ROLE_STREET
@@ -95,6 +103,8 @@
 /// TRUE when two NPCs should treat each other as allies.
 /proc/smart_npc_allied(mob/living/carbon/human/npc/first, mob/living/carbon/human/npc/second)
 	if(!istype(first) || !istype(second) || first == second)
+		return FALSE
+	if(!smart_npc_is_crew(first) || !smart_npc_is_crew(second))
 		return FALSE
 	return smart_npc_side_id(first) == smart_npc_side_id(second)
 

@@ -25,7 +25,7 @@ SUBSYSTEM_DEF(singleplayer)
 		return
 	process_softlocks()
 	refresh_all_contracts()
-	if(world.time >= next_roam)
+	if(single_player_random_attacks() && world.time >= next_roam)
 		spawn_roaming_threat()
 		next_roam = world.time + rand(90 SECONDS, 150 SECONDS)
 
@@ -180,13 +180,14 @@ SUBSYSTEM_DEF(singleplayer)
 
 /datum/controller/subsystem/singleplayer/proc/build_bounty_contract(datum/single_player_contract/contract)
 	var/turf/spot = single_player_find_turf(list(/area/vtm/outside/ghetto, /area/vtm/outside), hub_turf, 10) || hub_turf
-	var/mob/living/carbon/human/npc/single_player_hostile/gang/mark = new(spot)
-	mark.name = pick("Razor", "Needle", "Crowbar", "Saintless")
-	mark.real_name = mark.name
+	var/mark_name = pick("Razor", "Needle", "Crowbar", "Saintless")
 	contract.category = SINGLE_PLAYER_CONTRACT_BOUNTY
-	contract.title = "Bounty: [mark.name]"
-	contract.description = "A street shooter has been making noise for the wrong people. Put them down. Last seen [single_player_direction_hint(hub_turf, mark)]."
-	contract.target = mark
+	contract.title = "Bounty: [mark_name]"
+	contract.description = "A street shooter has been making noise for the wrong people. Put them down. Last seen [single_player_direction_hint(hub_turf, spot)]."
+	contract.pending_target_type = /mob/living/carbon/human/npc/single_player_hostile/gang
+	contract.pending_target_turf = spot
+	contract.pending_target_name = mark_name
+	contract.target = null
 	contract.reward_cash = rand(160, 240)
 	contract.reward_reputation = 1
 	contract.reward_items = list(/obj/item/storage/medkit/darkpack/ifak)
@@ -219,11 +220,12 @@ SUBSYSTEM_DEF(singleplayer)
 /datum/controller/subsystem/singleplayer/proc/build_hunt_contract(datum/single_player_contract/contract)
 	var/turf/spot = single_player_find_turf(list(/area/vtm/outside/forest, /area/vtm/outside/pacificheights/forest, /area/vtm/outside), hub_turf, 12) || hub_turf
 	var/beast_type = pick(/mob/living/basic/szlachta, /mob/living/basic/zombie/darkpack)
-	var/mob/living/beast = new beast_type(spot)
 	contract.category = SINGLE_PLAYER_CONTRACT_HUNT
-	contract.title = "Hunt: [beast.name]"
-	contract.description = "Something that should not be walking the city is walking it anyway. Kill it. [single_player_direction_hint(hub_turf, beast)]."
-	contract.target = beast
+	contract.title = "Hunt: unmarked beast"
+	contract.description = "Something that should not be walking the city is walking it anyway. Kill it. Last sign [single_player_direction_hint(hub_turf, spot)]."
+	contract.pending_target_type = beast_type
+	contract.pending_target_turf = spot
+	contract.target = null
 	contract.reward_cash = rand(150, 230)
 	contract.reward_reputation = 1
 	contract.reward_items = list(/obj/item/reagent_containers/blood)
@@ -284,6 +286,7 @@ SUBSYSTEM_DEF(singleplayer)
 	if(!contract || contract.owner() != user)
 		return
 	active_contracts -= contract
+	contract.clear_spawned_target()
 	contract.status = SINGLE_PLAYER_CONTRACT_AVAILABLE
 	contract.owner_ref = null
 	available_contracts += contract

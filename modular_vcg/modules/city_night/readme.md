@@ -12,13 +12,13 @@ Solo city simulation for Crimson Grid: faction territory, NPC schedules and memo
 2. Host locally and start a night. Multiplayer is unchanged while the toggle stays off.
 3. Open **City Status** on the IC tab. Read district control, faction reputation, heat, and active events.
 4. Swear allegiance if you want a flag. Independent is allowed, but claiming turf needs a faction.
-5. Walk a district. Patrols match whoever currently holds the block. Low reputation, hunter/Garou hostility, or high heat makes them attack.
+5. Walk a district. Patrols match whoever currently holds the block. They fight back if you attack them. Unsolicited attacks from low reputation or hunter/Garou hostility stay off unless `SINGLE_PLAYER_HEAT_CRACKDOWNS` is enabled and heat is high.
 6. Shift turf by clearing the five existing strongholds, killing rival patrols, intimidating a block, running Night Contracts, or claiming after the street is thin.
 7. Collect tribute in a district you claimed, swore to, or are known by.
 8. Talk to named faces: Moth Varga, Dr. Elias Rook, Sable Quinn, Eddie Cho, Nico Ruiz, Imani Okoye, Cal Mercer, Ruth Calder, Officer Dana Holt. They keep schedules, remember help and harm, and pass rumors.
 9. Feed on street NPCs carefully. Witnesses raise heat. Give a mortal your vitae three times to bind them through the three blood-bond stages.
-10. Heat rises from Masquerade breaches, crimes, bodies, feeding, and witnesses, then decays. High heat brings SFPD crackdowns, hunter purges, investigators, and Sabbat war parties. Bribe heat down from City Status.
-11. Watch for city events: gang wars, blackouts, Garou rampages, the Prince's decree, hunter sweeps, Sabbat raids, triad collection, harbor fog, checkpoints, and hungry nights.
+10. Heat rises from Masquerade breaches, crimes, bodies, feeding, and witnesses, then decays. High heat is messaged in chat. SFPD crackdowns, hunter purges, investigators, and Sabbat war parties stay off unless `SINGLE_PLAYER_HEAT_CRACKDOWNS` is enabled. Bribe heat down from City Status.
+11. Watch for city events. Ambush squads such as gang wars, Garou rampages, hunter sweeps, Sabbat raids, and checkpoints stay off unless `SINGLE_PLAYER_RANDOM_ATTACKS` is enabled. Blackouts, the Prince's decree, triad collection, harbor fog, and hungry nights can still fire.
 
 Night Contracts now include turf, tribute, skirmish, heat, and intimidation jobs alongside the original board.
 

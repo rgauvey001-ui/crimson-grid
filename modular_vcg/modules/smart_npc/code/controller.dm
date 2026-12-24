@@ -63,12 +63,14 @@
 		npc_pawn.Aggro(living_attacker, TRUE)
 	smart_npc_alert_allies(npc_pawn, living_attacker)
 
-/// Nearby same-side NPCs pick up the fight and investigate.
+/// Nearby same-crew NPCs pick up a fight they witnessed. Unrelated bystanders stay out.
 /proc/smart_npc_alert_allies(mob/living/carbon/human/npc/source, mob/living/threat)
-	if(!istype(source) || !isliving(threat))
+	if(!istype(source) || !isliving(threat) || threat.stat == DEAD)
+		return
+	if(!smart_npc_is_crew(source))
 		return
 	for(var/mob/living/carbon/human/npc/ally in oview(SMART_NPC_BACKUP_RANGE, source))
-		if(!smart_npc_allied(source, ally) || ally.stat != STABLE)
+		if(!smart_npc_should_join_fight(ally, source, threat))
 			continue
 		if(!istype(ally.ai_controller, /datum/ai_controller/smart_npc))
 			continue

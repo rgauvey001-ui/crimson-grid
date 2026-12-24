@@ -38,6 +38,8 @@
 			score += 10
 		if(subject.danger_source == candidate || subject.last_attacker == candidate)
 			score += 8
+		if(!smart_npc_valid_combat_target(subject, candidate))
+			continue
 		if(score > best_score)
 			best_score = score
 			best = candidate

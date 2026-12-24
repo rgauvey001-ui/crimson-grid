@@ -6,13 +6,24 @@
 ## Optional lobby length while single-player mode is on (seconds).
 ## SINGLE_PLAYER_LOBBY_COUNTDOWN 45
 ##
+## Random street attacks, roaming squads, invasion events, and haven raids.
+## Leave commented out (default) so a solo night stays quiet unless you start a
+## fight or walk into a stronghold, accepted contract, or Fog Ledger boss.
+## SINGLE_PLAYER_RANDOM_ATTACKS
+##
+## Heat-driven SFPD crackdowns, hunter purges, investigators, and Sabbat war
+## parties. Leave commented out (default). If enabled, they only fire after
+## clearly messaged high heat.
+## SINGLE_PLAYER_HEAT_CRACKDOWNS
+##
 ## What single-player mode changes:
 ## - Shorter lobby, setup-failure recovery, splat whitelist bypass for the local session
 ## - Timed torpor / stake recovery so a lone Kindred is not permanently trapped
 ## - Self-service night clinic for healing, mortal revival, and emergency blood
 ## - Shops work even if a clerk is missing
 ## - Darkpack random events can fire at 1 player
-## - Extra street NPCs, roaming threats, and a Night Fixer contract loop
+## - Extra street NPCs and a Night Fixer contract loop
+## - Roaming threats stay off unless SINGLE_PLAYER_RANDOM_ATTACKS is enabled
 ## - Named contacts with rumors, leads, trade, bribery, intimidation, and feeding hooks
 ## - Enemy strongholds to raid, with quest pointers and loot caches
 ## - City Status: faction turf, reputation, tribute, heat, NPC memory, and night events

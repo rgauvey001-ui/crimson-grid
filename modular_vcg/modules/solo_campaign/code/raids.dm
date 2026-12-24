@@ -24,6 +24,8 @@
 		SSsolo_campaign.raider_loot(src, target_haven)
 
 /datum/controller/subsystem/solo_campaign/proc/process_raids()
+	if(!single_player_random_attacks())
+		return
 	if(world.time < next_raid_check)
 		return
 	next_raid_check = world.time + rand(90 SECONDS, 150 SECONDS)
@@ -92,7 +94,7 @@
 			continue
 		if(record.masquerade_heat > 0)
 			record.adjust_heat(-1)
-		if(record.masquerade_heat >= 40 && prob(12))
+		if(single_player_heat_crackdowns() && record.masquerade_heat >= 40 && prob(12))
 			to_chat(player, span_warning("Masquerade heat is high. Hunters and cops are asking quieter questions."))
 			var/turf/spot = single_player_find_turf(list(/area/vtm/outside), player, 8)
 			if(spot)
